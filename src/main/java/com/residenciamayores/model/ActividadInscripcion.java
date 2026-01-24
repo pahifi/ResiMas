@@ -29,6 +29,11 @@ public class ActividadInscripcion {
     // Datos opcionales
     private LocalDate fechaInscripcion;
 
+    private LocalDate fechaFin;
+
+    @Column(nullable = false)
+    private boolean activa = true;
+
     @Column(length = 500)
     private String notas;
 
@@ -38,6 +43,7 @@ public class ActividadInscripcion {
         this.residente = residente;
         this.actividad = actividad;
         this.fechaInscripcion = LocalDate.now();
+        this.activa = true;
     }
 
     // Getters y Setters
@@ -69,6 +75,14 @@ public class ActividadInscripcion {
     public void setFechaInscripcion(LocalDate fechaInscripcion) {
         this.fechaInscripcion = fechaInscripcion;
     }
+
+    public LocalDate getFechaFin() {return fechaFin;}
+
+    public void setFechaFin(LocalDate fechaFin) {this.fechaFin = fechaFin;}
+
+    public boolean isActiva() {return activa;}
+
+    public void setActiva(boolean activa) {this.activa = activa;}
 
     public String getNotas() {
         return notas;

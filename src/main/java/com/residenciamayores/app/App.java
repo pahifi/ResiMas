@@ -1,30 +1,33 @@
 package com.residenciamayores.app;
 
+import com.residenciamayores.util.JPAUtil;
 import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
+import java.util.Objects;
 
-/**
- * JavaFX App
- */
 public class App extends Application {
 
     @Override
-    public void start(Stage stage) {
-        var javaVersion = SystemInfo.javaVersion();
-        var javafxVersion = SystemInfo.javafxVersion();
+    public void start(Stage stage) throws Exception {
 
-        var label = new Label("Hello, JavaFX " + javafxVersion + ", running on Java " + javaVersion + ".");
-        var scene = new Scene(new StackPane(label), 640, 480);
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/views/LoginView.fxml")));
+
+        Scene scene = new Scene(root);
         stage.setScene(scene);
+
+        stage.setTitle("ResiMas - Inicio de sesión");
+        stage.setResizable(false);
         stage.show();
+    }
+    public void stop() {
+        JPAUtil.close();
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }

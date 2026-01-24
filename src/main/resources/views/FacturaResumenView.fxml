@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../styles/factura-resumen.css"
+            fx:controller="com.residenciamayores.controllers.FacturaResumenController">
+
+    <top>
+        <VBox styleClass="header">
+            <Label text="Resumen de factura" styleClass="title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12" styleClass="content">
+            <GridPane hgap="18" vgap="10" styleClass="grid">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Residente:" styleClass="label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblResidente" styleClass="value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Estado:" styleClass="label" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <Label fx:id="lblEstado" styleClass="value" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Periodo:" styleClass="label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblPeriodo" styleClass="value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Total:" styleClass="label" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <Label fx:id="lblTotal" styleClass="value" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            </GridPane>
+
+            <TableView fx:id="tablaLineas">
+                <columns>
+                    <TableColumn fx:id="colConcepto" text="Concepto"/>
+                    <TableColumn fx:id="colCantidad" text="Cantidad"/>
+                    <TableColumn fx:id="colPrecio" text="Precio"/>
+                    <TableColumn fx:id="colImporte" text="Importe"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="footer">
+            <Button text="Cerrar" onAction="#onCerrar" />
+            <Button fx:id="btnPdf" text="Exportar PDF" disable="true" onAction="#onPdf" styleClass="btn-primary"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

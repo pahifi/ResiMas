@@ -1,0 +1,29 @@
+.filters-bar{
+    -fx-background-color: white;
+    -fx-padding: 12 14;
+    -fx-border-color: #e3e7f2;
+    -fx-border-width: 0 0 1 0;
+}
+
+.bottom-bar{
+    -fx-background-color: white;
+    -fx-padding: 12 14;
+    -fx-border-color: #e3e7f2;
+    -fx-border-width: 1 0 0 0;
+}
+
+.table-view{
+    -fx-background-color: transparent;
+}
+
+.btn-primary{
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-primary:hover{
+    -fx-background-color: #3f4ea0;
+}

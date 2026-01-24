@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="factura"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="515"
+              leftMargin="40"
+              rightMargin="40"
+              topMargin="40"
+              bottomMargin="40">
+
+    <!-- ===== PARÁMETROS ===== -->
+    <parameter name="residenteNombre" class="java.lang.String"/>
+    <parameter name="residenteDni" class="java.lang.String"/>
+    <parameter name="fechaEmision" class="java.lang.String"/>
+    <parameter name="periodo" class="java.lang.String"/>
+    <parameter name="total" class="java.lang.String"/>
+
+    <!-- ===== CAMPOS (líneas) ===== -->
+    <field name="concepto" class="java.lang.String"/>
+    <field name="cantidad" class="java.math.BigDecimal"/>
+    <field name="precioUnitario" class="java.math.BigDecimal"/>
+    <field name="importeTotal" class="java.math.BigDecimal"/>
+
+    <!-- ===== TÍTULO ===== -->
+    <title>
+        <band height="60">
+            <textField>
+                <reportElement x="0" y="0" width="515" height="30"/>
+                <textElement textAlignment="Center">
+                    <font size="18" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["FACTURA"]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <!-- ===== CABECERA ===== -->
+    <pageHeader>
+        <band height="80">
+            <textField>
+                <reportElement x="0" y="0" width="300" height="20"/>
+                <textFieldExpression><![CDATA["Residente: " + $P{residenteNombre}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="20" width="300" height="20"/>
+                <textFieldExpression><![CDATA["DNI: " + $P{residenteDni}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="320" y="0" width="195" height="20"/>
+                <textFieldExpression><![CDATA["Fecha: " + $P{fechaEmision}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="320" y="20" width="195" height="20"/>
+                <textFieldExpression><![CDATA["Periodo: " + $P{periodo}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageHeader>
+
+    <!-- ===== CABECERA TABLA ===== -->
+    <columnHeader>
+        <band height="20">
+            <staticText>
+                <reportElement x="0" y="0" width="200" height="20"/>
+                <text><![CDATA[Concepto]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="200" y="0" width="80" height="20"/>
+                <text><![CDATA[Cantidad]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="280" y="0" width="100" height="20"/>
+                <text><![CDATA[Precio]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="380" y="0" width="135" height="20"/>
+                <text><![CDATA[Importe]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <!-- ===== DETALLE ===== -->
+    <detail>
+        <band height="20">
+            <textField>
+                <reportElement x="0" y="0" width="200" height="20"/>
+                <textFieldExpression><![CDATA[$F{concepto}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="200" y="0" width="80" height="20"/>
+                <textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="280" y="0" width="100" height="20"/>
+                <textFieldExpression><![CDATA[$F{precioUnitario}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="380" y="0" width="135" height="20"/>
+                <textFieldExpression><![CDATA[$F{importeTotal}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <!-- ===== PIE ===== -->
+    <summary>
+        <band height="40">
+            <textField>
+                <reportElement x="280" y="10" width="235" height="20"/>
+                <textElement textAlignment="Right">
+                    <font isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["TOTAL: " + $P{total} + " €"]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+
+</jasperReport>

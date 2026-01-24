@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../styles/facturas-residente.css"
+            fx:controller="com.residenciamayores.controllers.FacturasResidenteController">
+
+    <top>
+        <VBox styleClass="header">
+            <Label fx:id="lblTitulo" text="Facturas" styleClass="title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaFacturas">
+            <columns>
+                <TableColumn fx:id="colFecha" text="Fecha emisión"/>
+                <TableColumn fx:id="colPeriodo" text="Periodo"/>
+                <TableColumn fx:id="colEstado" text="Estado"/>
+                <TableColumn fx:id="colTotal" text="Total"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10"
+              alignment="CENTER_RIGHT"
+              styleClass="footer">
+
+            <Button fx:id="btnNueva"
+                    text="+ Nueva factura"/>
+
+            <Button fx:id="btnEditar"
+                    text="Editar"
+                    disable="true"/>
+
+            <Button fx:id="btnConsultar"
+                    text="Consultar"
+                    disable="true"/>
+
+            <Button fx:id="btnEliminar"
+                    text="Eliminar borrador"
+                    disable="true"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

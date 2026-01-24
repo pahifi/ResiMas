@@ -103,4 +103,9 @@ public class Habitacion {
     public void setObservaciones(String observaciones) {
         this.observaciones = observaciones;
     }
+
+    public List<Residente> getResidentesActuales() {
+        return residentesActuales;
+    }
+
 }

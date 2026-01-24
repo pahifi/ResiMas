@@ -1,0 +1,94 @@
+/* ================= RAÍZ ================= */
+.form-root {
+    -fx-background-color: #f5f7fb;
+}
+
+/* ================= CABECERA ================= */
+.form-header {
+    -fx-background-color: #4c5caf;
+    -fx-padding: 18 20;
+}
+
+.form-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* ================= CONTENIDO ================= */
+.form-content {
+    -fx-padding: 18 20;
+}
+
+.form-card {
+    -fx-background-color: white;
+    -fx-padding: 16;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #dfe5f2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0.2, 0, 2);
+}
+
+.grid-form {
+    -fx-hgap: 18;
+    -fx-vgap: 12;
+}
+
+/* ================= LABELS ================= */
+.form-label {
+    -fx-text-fill: #2d2d2d;
+    -fx-font-weight: bold;
+}
+
+/* ================= INPUTS ================= */
+.text-field,
+.text-area,
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #cfd6e6;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 8;
+}
+
+.text-area {
+    -fx-padding: 8;
+}
+
+.text-field:focused,
+.text-area:focused,
+.combo-box:focused {
+    -fx-border-color: #4c5caf;
+    -fx-border-width: 1.2;
+}
+
+/* ================= PIE ================= */
+.form-footer {
+    -fx-padding: 12 20 18 20;
+}
+
+.btn-primary {
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3f4ea0;
+}
+
+.btn-secondary {
+    -fx-background-color: #e9edf7;
+    -fx-text-fill: #2b2b2b;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #dfe5f2;
+}

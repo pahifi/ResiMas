@@ -1,0 +1,8 @@
+.form-root {
+    -fx-padding: 12;
+}
+
+.h-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}

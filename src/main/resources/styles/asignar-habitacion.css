@@ -1,0 +1,41 @@
+
+.ficha-header {
+    -fx-background-color: #4c5caf;
+    -fx-padding: 20;
+}
+
+.ficha-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.ficha-subtitle {
+    -fx-text-fill: #E0F4FF;
+    -fx-font-size: 14px;
+}
+
+.ficha-section {
+    -fx-padding: 20;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4c5caf;
+}
+
+.field-label {
+    -fx-font-weight: bold;
+}
+
+.primary-button {
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+}
+
+.primary-button:hover {
+    -fx-background-color: #3f4ca0;
+}

@@ -20,7 +20,7 @@ public class Factura {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Residente al que pertenece la factura
+    // Residente al que pertenece la factura.jrxml
     @ManyToOne
     @JoinColumn(name = "residente_id", nullable = false)
     private Residente residente;

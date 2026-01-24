@@ -1,0 +1,147 @@
+.form-root {
+    -fx-background-color: #f5f7fb;
+}
+
+/* ===== CABECERA ===== */
+.form-header {
+    -fx-background-color: #4c5caf;  /* azul corporativo */
+    -fx-padding: 18 20;
+}
+
+.form-title {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.form-subtitle {
+    -fx-text-fill: #E0F4FF;
+    -fx-font-size: 13px;
+}
+
+/* ===== CONTENIDO ===== */
+.form-content {
+    -fx-padding: 18 20;
+}
+
+/* Secciones (tarjetas) */
+.form-card {
+    -fx-background-color: white;
+    -fx-padding: 16;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #dfe5f2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0.2, 0, 2);
+}
+
+/* Títulos de sección */
+.form-section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4c5caf;
+}
+
+/* Labels de campos */
+.form-label {
+    -fx-text-fill: #2d2d2d;
+    -fx-font-weight: bold;
+}
+
+/* Inputs */
+.text-field,
+.text-area,
+.combo-box,
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #cfd6e6;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 8;
+}
+
+.text-area {
+    -fx-padding: 8;
+}
+
+/* Focus */
+.text-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: #4c5caf;
+    -fx-border-width: 1.2;
+}
+
+/* Hint de obligatoriedad */
+.required {
+    -fx-text-fill: #d32f2f;
+    -fx-font-weight: bold;
+}
+
+/* ===== MENSAJES ===== */
+.form-error {
+    -fx-text-fill: #d32f2f;
+    -fx-font-weight: bold;
+}
+
+.form-success {
+    -fx-text-fill: #2e7d32;
+    -fx-font-weight: bold;
+}
+
+/* ===== PIE (BOTONES) ===== */
+.form-footer {
+    -fx-padding: 12 20 18 20;
+    -fx-background-color: transparent;
+}
+
+.btn-primary {
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3f4ea0;
+}
+
+.btn-secondary {
+    -fx-background-color: #e9edf7;
+    -fx-text-fill: #2b2b2b;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #dfe5f2;
+}
+
+/* Botón peligro (por si luego añades "Eliminar") */
+.btn-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #cf3f32;
+}
+
+/* Ajuste de GridPane: da aire entre columnas */
+.grid-form {
+    -fx-hgap: 18;
+    -fx-vgap: 12;
+}
+
+/* Alineación de labels a la derecha si quieres look más “formulario” */
+.grid-form .label {
+    -fx-alignment: CENTER_LEFT;
+}

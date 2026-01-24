@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1600" prefHeight="900"
+            stylesheets="@../styles/dashboard.css"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.DashboardController">
+
+    <!-- TOP BAR -->
+    <top>
+        <HBox spacing="15"
+              alignment="CENTER_LEFT"
+              styleClass="top-bar">
+
+            <!-- LOGO -->
+            <ImageView fx:id="logoImage"
+                       fitHeight="32"
+                       preserveRatio="true"/>
+
+            <!-- SECCIÓN -->
+            <Label fx:id="lblSection"
+                   text="Dashboard"
+                   styleClass="section-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- BOTÓN CONTEXTUAL -->
+            <Button fx:id="btnAction"
+                    text="+ Nuevo residente"
+                    styleClass="primary-button"/>
+
+            <Button fx:id="btnEdit"
+                    text="Editar residente"
+                    styleClass="primary-button"/>
+
+            <!-- LOGOUT -->
+            <Button fx:id="btnLogout"
+                    text="⎋ Logout"
+                    onAction="#onLogout"
+                    styleClass="icon-button"/>
+        </HBox>
+    </top>
+
+    <!-- MENÚ LATERAL -->
+    <left>
+        <VBox fx:id="menuBox"
+              prefWidth="240"
+              spacing="6"
+              styleClass="side-menu"/>
+    </left>
+
+    <!-- CONTENIDO -->
+    <center>
+        <StackPane fx:id="contentArea"
+                   styleClass="content-area"/>
+    </center>
+
+</BorderPane>

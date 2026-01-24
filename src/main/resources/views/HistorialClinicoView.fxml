@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.HistorialClinicoController"
+            stylesheets="@../styles/historial-clinico.css"
+            styleClass="form-root">
+
+    <!-- FILTROS -->
+    <top>
+        <HBox spacing="10"
+              alignment="CENTER_LEFT"
+              styleClass="filters-bar">
+
+            <TextField fx:id="txtBuscar"
+                       promptText="Buscar por nombre o DNI"
+                       prefWidth="300"/>
+
+            <CheckBox fx:id="chkSoloActivos"
+                      text="Solo activos"/>
+
+            <Button fx:id="btnLimpiar"
+                    text="Limpiar"
+                    styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <!-- TABLA -->
+    <center>
+        <TableView fx:id="tablaResidentes">
+            <columns>
+                <TableColumn fx:id="colNombre" text="Residente"/>
+                <TableColumn fx:id="colDni" text="DNI"/>
+                <TableColumn fx:id="colPrescripciones" text="Prescripciones"/>
+                <TableColumn fx:id="colActivas" text="Activas"/>
+                <TableColumn fx:id="colUltima" text="Última"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- PIE -->
+    <bottom>
+        <HBox spacing="12"
+              alignment="CENTER_LEFT"
+              styleClass="bottom-bar">
+
+            <Label fx:id="lblSeleccion"
+                   text="Ningún residente seleccionado"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnAbrirHistorial"
+                    text="Abrir historial"
+                    styleClass="btn-secondary"
+                    disable="true"/>
+
+            <Button fx:id="btnNuevaPrescripcion"
+                    text="Nueva prescripción"
+                    styleClass="btn-primary"
+                    disable="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

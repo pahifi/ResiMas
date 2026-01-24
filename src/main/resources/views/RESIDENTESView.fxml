@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../styles/residentes.css"
+            fx:controller="com.residenciamayores.controllers.ResidentesController">
+
+    <top>
+        <HBox spacing="10"
+              alignment="CENTER_LEFT"
+              styleClass="filters-bar">
+
+            <TextField fx:id="txtBuscar"
+                       promptText="Buscar por nombre, apellidos o DNI"
+                       prefWidth="300"/>
+
+            <ComboBox fx:id="cmbEstado"
+                      promptText="Estado"
+                      prefWidth="150"/>
+
+            <ComboBox fx:id="cmbHabitacion"
+                      promptText="Habitación"
+                      prefWidth="150"/>
+
+            <Button fx:id="btnLimpiar"
+                    text="Limpiar filtros"/>
+
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tablaResidentes">
+
+            <columns>
+                <TableColumn fx:id="colNombre"
+                             text="Nombre"/>
+
+                <TableColumn fx:id="colHabitacion"
+                             text="Habitación"/>
+
+                <TableColumn fx:id="colEstado"
+                             text="Estado"/>
+
+                <TableColumn fx:id="colDependencia"
+                             text="Dependencia"/>
+
+                <TableColumn fx:id="colIngreso"
+                             text="Ingreso"/>
+            </columns>
+
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="15"
+              alignment="CENTER_LEFT"
+              styleClass="bottom-bar">
+
+            <Label fx:id="lblSeleccion"
+                   text="Ningún residente seleccionado"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnAbrirFicha"
+                    text="Abrir ficha"
+                    disable="true"/>
+
+            <Button fx:id="btnHistorial"
+                    text="Historial"
+                    disable="true"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

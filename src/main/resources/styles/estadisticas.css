@@ -1,0 +1,166 @@
+/* =========================
+   CONTENEDOR GENERAL
+   ========================= */
+
+.stats-root {
+    -fx-background-color: #f5f7fb;
+    -fx-padding: 0 0 20 0;
+}
+
+/* =========================
+   KPI BAR
+   ========================= */
+
+.kpi-bar {
+    -fx-padding: 24 32 16 32;
+}
+
+/* =========================
+   KPI CARDS
+   ========================= */
+
+.kpi-card {
+    -fx-background-color: white;
+
+    -fx-padding: 16 20 16 20;
+    -fx-spacing: 8;
+
+    -fx-min-width: 220;
+    -fx-min-height: 90;
+
+    -fx-alignment: center;
+
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+
+    -fx-effect: dropshadow(gaussian,
+    rgba(0,0,0,0.15),
+    14, 0.2, 0, 3);
+}
+
+
+.kpi-title {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6b7280;
+}
+
+.kpi-value {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937;
+}
+
+/* =========================
+   TABS
+   ========================= */
+
+.stats-tabs {
+    -fx-padding: 0 20 20 20;
+}
+
+.stats-tabs .tab-header-area {
+    -fx-padding: 10 0 0 0;
+}
+
+.stats-tabs .tab {
+    -fx-background-color: #e5e7eb;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.stats-tabs .tab:selected {
+    -fx-background-color: white;
+}
+
+.stats-tabs .tab-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* =========================
+   CONTENIDO DE CADA TAB
+   ========================= */
+
+.tab-content {
+    -fx-padding: 20;
+    -fx-spacing: 20;
+}
+
+/* =========================
+   GRÁFICOS
+   ========================= */
+
+.chart {
+    -fx-background-color: white;
+    -fx-padding: 10;
+    -fx-background-radius: 10;
+
+    -fx-effect: dropshadow(gaussian,
+    rgba(0,0,0,0.08),
+    10, 0.15, 0, 2);
+}
+
+/* =========================
+   LEYENDAS DE GRÁFICOS
+   ========================= */
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 6 0 0 0;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #374151;
+    -fx-font-size: 12px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.chart-legend-item-symbol {
+    -fx-background-radius: 6;
+    -fx-padding: 6;
+    -fx-translate-y: 1;
+}
+
+.chart-legend-item-text {
+    -fx-translate-y: -1;
+}
+
+/* =========================
+   COLORES CORPORATIVOS
+   ========================= */
+
+.default-color0.chart-bar,
+.default-color0.chart-pie,
+.default-color0.chart-series-line {
+    -fx-background-color: #4c5caf;
+    -fx-stroke: #4f5fa9;
+}
+
+.default-color1.chart-bar,
+.default-color1.chart-pie,
+.default-color1.chart-series-line {
+    -fx-background-color: #7c89d6;
+    -fx-stroke: #7c89d6;
+}
+
+
+.chart-pie-label {
+    -fx-fill: #374151;
+    -fx-font-size: 11px;
+}
+
+.chart-pie {
+    -fx-border-color: white;
+    -fx-border-width: 2;
+}
+
+.chart-plot-background {
+    -fx-background-color: #f9fafb;
+}
+
+.chart-horizontal-grid-lines,
+.chart-vertical-grid-lines {
+    -fx-stroke: #e5e7eb;
+}

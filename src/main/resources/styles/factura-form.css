@@ -1,0 +1,46 @@
+.form-root {
+    -fx-background-color: #f5f7fb;
+}
+
+.form-header {
+    -fx-background-color: #4c5caf;
+    -fx-padding: 18 20;
+}
+
+.form-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.form-content {
+    -fx-padding: 18 20;
+}
+
+.form-label {
+    -fx-font-weight: bold;
+}
+
+.grid-form {
+    -fx-hgap: 18;
+    -fx-vgap: 12;
+}
+
+.total-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.total-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4c5caf;
+    -fx-padding: 0 0 0 10;
+}
+
+.footer{
+    -fx-background-color: white;
+    -fx-padding: 12 16;
+    -fx-border-color: #e3e7f2;
+    -fx-border-width: 1 0 0 0;
+}

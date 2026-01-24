@@ -7,7 +7,8 @@ import java.util.List;
 
 /**
  *
- * @author Pablo Hilario Clase entidad de residente
+ * @author Pablo Hilario
+ * Clase entidad de residente
  */
 @Entity
 @Table(name = "residentes")
@@ -61,10 +62,10 @@ public class Residente {
     @OneToMany(mappedBy = "residente", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ActividadInscripcion> actividades = new ArrayList<>();
 
-    @OneToMany(mappedBy = "residente", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "residente")
     private List<ApoyoResidente> apoyos = new ArrayList<>();
 
-    @OneToMany(mappedBy = "residente", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "residente")
     private List<Factura> facturas = new ArrayList<>();
 
     @OneToMany(mappedBy = "residente", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -197,14 +198,6 @@ public class Residente {
         return alergias;
     }
 
-    public void addAlergia(Alergia alergia, String observaciones, String gravedad) {
-        ResidenteAlergia ra = new ResidenteAlergia(this, alergia);
-        ra.setObservaciones(observaciones);
-        ra.setGravedad(gravedad);
-        ra.setFechaDeteccion(LocalDate.now());
-        alergias.add(ra);
-    }
-
     public void removeAlergia(Alergia alergia) {
         alergias.removeIf(ra -> ra.getAlergia().equals(alergia));
     }
@@ -221,19 +214,6 @@ public class Residente {
         return dietas;
     }
 
-    public void addDieta(TipoDieta tipo, String observaciones) {
-        DietaHistorial dh = new DietaHistorial(this, tipo, observaciones);
-
-        // Desactivar la dieta anterior activa
-        for (DietaHistorial d : dietas) {
-            if (d.isActiva()) {
-                d.setActiva(false);
-                d.setFechaFin(LocalDate.now());
-            }
-        }
-
-        dietas.add(dh);
-    }
 
     public List<PrescripcionMedica> getPrescripciones() {
         return prescripciones;

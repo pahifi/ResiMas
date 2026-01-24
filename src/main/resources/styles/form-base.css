@@ -1,0 +1,108 @@
+/* =========================
+   FORM BASE – RESIMAS
+   ========================= */
+
+/* CONTENEDOR */
+.form-root {
+    -fx-padding: 20;
+    -fx-background-color: #f5f7fb;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CABECERA */
+.form-header {
+    -fx-padding: 0 0 12 0;
+}
+
+.form-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4c5caf;
+}
+
+/* GRID */
+.grid-form {
+    -fx-hgap: 20;
+    -fx-vgap: 12;
+}
+
+/* LABELS */
+.field-label,
+.form-label,
+.grid-form .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2d2d2d;
+    -fx-font-size: 12px;
+}
+
+/* CAMPOS */
+.text-field,
+.combo-box,
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #cfd6e6;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 8;
+    -fx-font-size: 13px;
+}
+
+.text-area {
+    -fx-wrap-text: true;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+}
+
+/* FOCUS */
+.text-field:focused,
+.combo-box:focused,
+.text-area:focused {
+    -fx-border-color: #4c5caf;
+}
+
+/* FOOTER */
+.form-footer {
+    -fx-padding: 12 0 0 0;
+}
+
+/* BOTONES */
+.btn-primary {
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #3f4ea0;
+}
+
+.btn-secondary {
+    -fx-background-color: #e9edf7;
+    -fx-text-fill: #2b2b2b;
+    -fx-font-weight: bold;
+    -fx-padding: 6 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #dfe5f2;
+}
+
+.form-content {
+    -fx-padding: 10 0 0 0;
+}
+
+.form-header {
+    -fx-padding: 0 0 8 0;
+}
+
+.form-footer {
+    -fx-padding: 10 0 0 0;
+}

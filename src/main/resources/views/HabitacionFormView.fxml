@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.HabitacionFormController"
+            stylesheets="@../styles/habitacion-form.css"
+            styleClass="form-root">
+
+    <!-- ================= CABECERA ================= -->
+    <top>
+        <VBox spacing="6" styleClass="form-header">
+            <Label fx:id="lblTitulo"
+                   text="Nueva habitación"
+                   styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <!-- ================= CONTENIDO ================= -->
+    <center>
+        <VBox spacing="16" styleClass="form-content">
+
+            <VBox styleClass="form-card">
+
+                <GridPane styleClass="grid-form">
+
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="150" halignment="RIGHT"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- FILA 0 -->
+                    <Label text="Número" styleClass="form-label"
+                           GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNumero"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <!-- FILA 1 -->
+                    <Label text="Planta" styleClass="form-label"
+                           GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPlanta"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <!-- FILA 2 -->
+                    <Label text="Capacidad" styleClass="form-label"
+                           GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCapacidad"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <!-- FILA 3 -->
+                    <Label text="Tipo" styleClass="form-label"
+                           GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipo"
+                              GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <!-- FILA 4 -->
+                    <Label text="Estado" styleClass="form-label"
+                           GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbEstado"
+                              GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <!-- FILA 5 -->
+                    <Label text="Observaciones" styleClass="form-label"
+                           GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <TextArea fx:id="txtObservaciones"
+                              prefRowCount="4"
+                              GridPane.rowIndex="5"
+                              GridPane.columnIndex="1"/>
+
+                </GridPane>
+
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- ================= PIE ================= -->
+    <bottom>
+        <HBox spacing="12"
+              alignment="CENTER_RIGHT"
+              styleClass="form-footer">
+
+            <Button text="Cancelar"
+                    styleClass="btn-secondary"
+                    onAction="#onCancelar"/>
+
+            <Button text="Guardar"
+                    styleClass="btn-primary"
+                    defaultButton="true"
+                    onAction="#onGuardar"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

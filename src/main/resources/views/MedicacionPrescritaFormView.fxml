@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.residenciamayores.controllers.MedicacionPrescritaFormController"
+      stylesheets="@../styles/form-base.css"
+      styleClass="form-root"
+      spacing="12">
+
+    <Label fx:id="lblTitulo"
+           text="Medicacion prescrita"
+           styleClass="form-title"/>
+
+    <GridPane styleClass="grid-form">
+
+        <columnConstraints>
+            <ColumnConstraints minWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Medicamento" styleClass="field-label"
+               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbMedicacion"
+                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Dosis" styleClass="field-label"
+               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtDosis"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Frecuencia" styleClass="field-label"
+               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtFrecuencia"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Inicio" styleClass="field-label"
+               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpInicio"
+                    GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Fin" styleClass="field-label"
+               GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpFin"
+                    GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Facturable" styleClass="field-label"
+               GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <CheckBox fx:id="chkFacturable"
+                  GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Indicaciones" styleClass="field-label"
+               GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextArea fx:id="txtIndicaciones"
+                  prefRowCount="3"
+                  GridPane.rowIndex="6"
+                  GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10"
+          alignment="CENTER_RIGHT"
+          styleClass="form-footer">
+
+        <Button fx:id="btnCancelar"
+                text="Cancelar"
+                styleClass="btn-secondary"/>
+
+        <Button fx:id="btnAceptar"
+                text="Aceptar"
+                styleClass="btn-primary"/>
+    </HBox>
+
+</VBox>

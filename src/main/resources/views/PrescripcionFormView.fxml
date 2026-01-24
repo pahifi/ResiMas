@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.PrescripcionFormController"
+            stylesheets="@../styles/prescripcion-form.css"
+            styleClass="form-root">
+
+    <!-- CABECERA -->
+    <top>
+        <VBox spacing="6"
+              styleClass="form-header">
+            <Label fx:id="lblTitulo"
+                   text="Prescripción médica"
+                   styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <ScrollPane fitToWidth="true">
+            <VBox spacing="16"
+                  styleClass="form-content">
+
+                <!-- DATOS PRESCRIPCIÓN -->
+                <VBox styleClass="form-card">
+                    <GridPane styleClass="grid-form">
+
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="150"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="Fecha" styleClass="form-label"
+                               GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <DatePicker fx:id="dpFecha"
+                                    GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Médico" styleClass="form-label"
+                               GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtMedico"
+                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Activa" styleClass="form-label"
+                               GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <CheckBox fx:id="chkActiva"
+                                  GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Diagnóstico" styleClass="form-label"
+                               GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="txtDiagnostico"
+                                  prefRowCount="2"
+                                  GridPane.rowIndex="3"
+                                  GridPane.columnIndex="1"/>
+
+                        <Label text="Observaciones" styleClass="form-label"
+                               GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="txtObservaciones"
+                                  prefRowCount="2"
+                                  GridPane.rowIndex="4"
+                                  GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- MEDICACIONES -->
+                <VBox styleClass="form-card">
+                    <HBox spacing="10">
+                        <Label text="Medicaciones prescritas"
+                               styleClass="form-section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnAddLinea"
+                                text="Añadir"/>
+                        <Button fx:id="btnEditLinea"
+                                text="Editar"
+                                disable="true"/>
+                        <Button fx:id="btnDelLinea"
+                                text="Eliminar"
+                                disable="true"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaLineas">
+                        <columns>
+                            <TableColumn fx:id="colMedicamento" text="Medicamento"/>
+                            <TableColumn fx:id="colDosis" text="Dosis"/>
+                            <TableColumn fx:id="colFrecuencia" text="Frecuencia"/>
+                            <TableColumn fx:id="colInicio" text="Inicio"/>
+                            <TableColumn fx:id="colFin" text="Fin"/>
+                            <TableColumn fx:id="colFacturable" text="Facturable"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- PIE -->
+    <bottom>
+        <HBox spacing="12"
+              alignment="CENTER_RIGHT"
+              styleClass="form-footer">
+
+            <Button fx:id="btnCancelar"
+                    text="Cancelar"
+                    styleClass="btn-secondary"/>
+
+            <Button fx:id="btnGuardar"
+                    text="Guardar"
+                    styleClass="btn-primary"
+                    defaultButton="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

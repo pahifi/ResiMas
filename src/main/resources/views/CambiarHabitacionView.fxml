@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.CambiarHabitacionController"
+            stylesheets="@../styles/form-base.css"
+            styleClass="form-root">
+
+    <!-- CABECERA -->
+    <top>
+        <VBox styleClass="form-header">
+            <Label text="Cambiar habitación"
+                   styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox spacing="16" styleClass="form-content">
+
+            <GridPane styleClass="grid-form">
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <!-- RESIDENTE -->
+                <Label text="Residente:"
+                       styleClass="field-label"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <Label fx:id="lblResidente"
+                       styleClass="field-value"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="1"/>
+
+                <!-- HABITACIÓN ACTUAL -->
+                <Label text="Habitación actual:"
+                       styleClass="field-label"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <Label fx:id="lblActual"
+                       styleClass="field-value"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="1"/>
+
+                <!-- NUEVA HABITACIÓN -->
+                <Label text="Nueva habitación:"
+                       styleClass="field-label"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbHabitacion"
+                          GridPane.rowIndex="2"
+                          GridPane.columnIndex="1"/>
+
+                <!-- MOTIVO -->
+                <Label text="Motivo:"
+                       styleClass="field-label"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextArea fx:id="txtMotivo"
+                          prefRowCount="3"
+                          GridPane.rowIndex="3"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+        </VBox>
+    </center>
+
+    <!-- PIE -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT"
+              spacing="10"
+              styleClass="form-footer">
+
+            <Button text="Cancelar"
+                    onAction="#onCancelar"
+                    styleClass="btn-secondary"/>
+
+            <Button text="Cambiar habitación"
+                    defaultButton="true"
+                    onAction="#onCambiar"
+                    styleClass="btn-primary"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

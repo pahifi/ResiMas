@@ -1,0 +1,79 @@
+/* ===== CABECERA ===== */
+.ficha-header {
+    -fx-background-color: #4c5caf;
+    -fx-padding: 20;
+}
+
+.ficha-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.ficha-subtitle {
+    -fx-text-fill: #E0F4FF;
+    -fx-font-size: 14px;
+}
+
+.ficha-badge {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-padding: 4 10;
+    -fx-background-radius: 12;
+}
+.estado-text {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* ===== SECCIONES ===== */
+.ficha-section {
+    -fx-padding: 20;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4c5caf;
+}
+
+/* ===== GRID ===== */
+.field-label {
+    -fx-font-weight: bold;
+}
+
+.field-value {
+    -fx-text-fill: #333;
+}
+
+/* ===== OBSERVACIONES ===== */
+.observaciones-box {
+    -fx-background-color: #F4F6F8;
+    -fx-padding: 12;
+    -fx-background-radius: 6;
+}
+
+/* ===== TABLAS ===== */
+.tabla-ficha {
+    -fx-padding: 10;
+}
+
+.estado-activo {
+    -fx-background-color: #2ecc71; /* verde */
+}
+
+.estado-hospitalizado {
+    -fx-background-color: #f39c12; /* naranja */
+}
+
+.estado-fallecido {
+    -fx-background-color: #2c3e50; /* gris oscuro */
+}
+
+.estado-baja {
+    -fx-background-color: #e74c3c; /* rojo */
+}
+
+.estado-temporal {
+    -fx-background-color: #3498db; /* azul */
+}

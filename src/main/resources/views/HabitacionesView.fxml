@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../styles/habitaciones.css"
+            fx:controller="com.residenciamayores.controllers.HabitacionesController">
+
+    <!-- FILTROS -->
+    <top>
+        <HBox spacing="10"
+              alignment="CENTER_LEFT"
+              styleClass="filters-bar">
+
+            <TextField fx:id="txtNumero"
+                       promptText="Nº habitación"
+                       prefWidth="140"/>
+
+            <TextField fx:id="txtPlanta"
+                       promptText="Planta"
+                       prefWidth="120"/>
+
+            <ComboBox fx:id="cmbTipo"
+                      promptText="Tipo"
+                      prefWidth="160"/>
+
+            <ComboBox fx:id="cmbEstado"
+                      promptText="Estado"
+                      prefWidth="180"/>
+
+            <Button fx:id="btnLimpiar"
+                    text="Limpiar filtros"/>
+
+        </HBox>
+    </top>
+
+    <!-- TABLA -->
+    <center>
+        <TableView fx:id="tablaHabitaciones">
+            <columns>
+                <TableColumn fx:id="colNumero" text="Nº"/>
+                <TableColumn fx:id="colPlanta" text="Planta"/>
+                <TableColumn fx:id="colTipo" text="Tipo"/>
+                <TableColumn fx:id="colCapacidad" text="Capacidad"/>
+                <TableColumn fx:id="colOcupacion" text="Ocupación"/>
+                <TableColumn fx:id="colEstado" text="Estado"/>
+                <TableColumn fx:id="colResidentes" text="Residentes"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- BARRA INFERIOR -->
+    <bottom>
+        <HBox spacing="15"
+              alignment="CENTER_LEFT"
+              styleClass="bottom-bar">
+
+            <Label fx:id="lblSeleccion"
+                   text="Ninguna habitación seleccionada"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnVerDetalle"
+                    text="Ver detalle"
+                    disable="true"/>
+
+            <Button fx:id="btnAsignar"
+                    text="Asignar residente"
+                    disable="true"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

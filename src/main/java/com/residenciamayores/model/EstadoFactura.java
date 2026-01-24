@@ -1,7 +1,7 @@
 package com.residenciamayores.model;
 
 /**
- * Estado de la factura
+ * Estado de la factura.jrxml
  *
  * @author Pablo
  */

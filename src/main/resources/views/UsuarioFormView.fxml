@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.UsuarioFormController"
+            stylesheets="@../styles/usuarios-form.css"
+            styleClass="form-root">
+
+    <top>
+        <VBox styleClass="form-header">
+            <Label fx:id="lblTitulo"
+                   text="Usuario"
+                   styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox styleClass="form-content">
+            <VBox styleClass="form-card" spacing="12">
+
+                <GridPane hgap="16" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Usuario" styleClass="form-label"
+                           GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtUsername"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Rol" styleClass="form-label"
+                           GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbRol"
+                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Contraseña" styleClass="form-label"
+                           GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <PasswordField fx:id="txtPassword"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Repetir contraseña" styleClass="form-label"
+                           GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <PasswordField fx:id="txtPassword2"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="form-footer" spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Cancelar"
+                    styleClass="btn-secondary"
+                    onAction="#onCancelar"/>
+            <Button text="Guardar"
+                    styleClass="btn-primary"
+                    defaultButton="true"
+                    onAction="#onGuardar"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

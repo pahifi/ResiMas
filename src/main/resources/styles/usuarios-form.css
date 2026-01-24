@@ -1,0 +1,65 @@
+.form-root {
+    -fx-background-color: #f5f7fb;
+}
+
+.form-header {
+    -fx-background-color: #4c5caf;
+    -fx-padding: 16 20;
+}
+
+.form-title {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.form-content {
+    -fx-padding: 20;
+}
+
+.form-card {
+    -fx-background-color: white;
+    -fx-padding: 18;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #dfe5f2;
+}
+
+.form-label {
+    -fx-font-weight: bold;
+}
+
+.text-field,
+.password-field,
+.combo-box {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #cfd6e6;
+    -fx-padding: 6 8;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused {
+    -fx-border-color: #4c5caf;
+}
+
+.form-footer {
+    -fx-padding: 12 20;
+}
+
+.btn-primary {
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+}
+
+.btn-secondary {
+    -fx-background-color: #e9edf7;
+    -fx-text-fill: #2b2b2b;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+}

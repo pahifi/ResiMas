@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../styles/medicaciones.css"
+            fx:controller="com.residenciamayores.controllers.MedicacionesController">
+
+    <!-- ================= TABLA ================= -->
+    <center>
+        <TableView fx:id="tablaMedicaciones">
+
+            <columns>
+                <TableColumn fx:id="colNombre" text="Nombre"/>
+                <TableColumn fx:id="colVia" text="Vía"/>
+                <TableColumn fx:id="colPrecio" text="Precio"/>
+                <TableColumn fx:id="colReceta" text="Requiere receta"/>
+            </columns>
+
+        </TableView>
+    </center>
+
+    <!-- ================= BARRA INFERIOR ================= -->
+    <bottom>
+        <HBox spacing="15"
+              alignment="CENTER_LEFT"
+              styleClass="bottom-bar">
+
+            <Label fx:id="lblSeleccion"
+                   text="Ninguna medicación seleccionada"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnAdd"
+                    text="Añadir"/>
+
+            <Button fx:id="btnEdit"
+                    text="Editar"
+                    disable="true"/>
+
+            <Button fx:id="btnDelete"
+                    text="Eliminar"
+                    disable="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

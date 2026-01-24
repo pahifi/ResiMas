@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../styles/asignar-habitacion.css"
+            fx:controller="com.residenciamayores.controllers.AsignarResidenteHabitacionController">
+
+    <!-- CABECERA -->
+    <top>
+        <VBox spacing="6" styleClass="ficha-header">
+            <Label text="Asignar residente a habitación"
+                   styleClass="ficha-title"/>
+            <Label fx:id="lblHabitacion"
+                   text="Habitación"
+                   styleClass="ficha-subtitle"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox spacing="20" styleClass="ficha-section">
+
+            <Label text="Datos de asignación"
+                   styleClass="section-title"/>
+
+            <GridPane hgap="15" vgap="12">
+
+                <Label text="Residente:"
+                       styleClass="field-label"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <ComboBox fx:id="cmbResidente"
+                          prefWidth="350"
+                          promptText="Selecciona residente"
+                          GridPane.rowIndex="0"
+                          GridPane.columnIndex="1"/>
+
+                <Label text="Fecha de entrada:"
+                       styleClass="field-label"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="dpFechaEntrada"
+                            GridPane.rowIndex="1"
+                            GridPane.columnIndex="1"/>
+
+                <Label text="Motivo:"
+                       styleClass="field-label"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextArea fx:id="txtMotivo"
+                          prefRowCount="4"
+                          GridPane.rowIndex="2"
+                          GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+        </VBox>
+    </center>
+
+    <!-- ACCIONES -->
+    <bottom>
+        <HBox spacing="12"
+              alignment="CENTER_RIGHT"
+              styleClass="ficha-section">
+
+            <Button text="Cancelar"
+                    onAction="#onCancelar"/>
+
+            <Button fx:id="btnAsignar"
+                    text="Asignar"
+                    styleClass="primary-button"
+                    disable="true"
+                    onAction="#onAsignar"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

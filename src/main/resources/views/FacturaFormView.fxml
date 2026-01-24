@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="625.0" prefWidth="699.0" styleClass="form-root" stylesheets="@../styles/factura-form.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.residenciamayores.controllers.FacturaFormController">
+
+    <!-- CABECERA -->
+    <top>
+        <VBox prefHeight="63.0" prefWidth="699.0" styleClass="form-header">
+            <Label fx:id="lblTitulo" styleClass="form-title" text="Nueva factura" />
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox spacing="16" styleClass="form-content">
+
+            <!-- DATOS GENERALES -->
+            <GridPane hgap="18" styleClass="grid-form" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                    <ColumnConstraints minWidth="140" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <Label styleClass="form-label" text="Residente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="lblResidente" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label styleClass="form-label" text="Estado:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <Label fx:id="lblEstado" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label styleClass="form-label" text="Periodo inicio:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <DatePicker fx:id="dpInicio" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label styleClass="form-label" text="Periodo fin:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <DatePicker fx:id="dpFin" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <!-- TABLA LINEAS -->
+            <TableView fx:id="tablaLineas">
+                <columns>
+                    <TableColumn fx:id="colConcepto" text="Concepto" />
+                    <TableColumn fx:id="colCantidad" text="Cantidad" />
+                    <TableColumn fx:id="colPrecio" text="Precio" />
+                    <TableColumn fx:id="colImporte" text="Importe" />
+                </columns>
+            </TableView>
+
+            <!-- TOTAL -->
+            <HBox alignment="CENTER_RIGHT">
+                <Label styleClass="total-label" text="Total:" />
+                <Label fx:id="lblTotal" styleClass="total-value" />
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <!-- PIE -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" prefHeight="51.0" prefWidth="699.0" spacing="10" styleClass="footer">
+
+            <Button fx:id="btnEliminarLinea" disable="true" styleClass="btn-secondary" text="Eliminar gasto" />
+
+            <Button fx:id="btnAñadirLinea" styleClass="btn-secondary" text="+ Añadir gasto" />
+
+            <Button fx:id="btnEmitir" styleClass="btn-primary" text="Emitir factura" />
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

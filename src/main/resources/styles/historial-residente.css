@@ -1,0 +1,16 @@
+.header-box {
+    -fx-padding: 12;
+}
+
+.h-label {
+    -fx-font-weight: bold;
+}
+
+.h-value {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.bottom-bar {
+    -fx-padding: 10;
+}

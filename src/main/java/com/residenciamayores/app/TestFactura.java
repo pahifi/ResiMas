@@ -38,14 +38,14 @@ public class TestFactura {
             );
             em.persist(peluqueria);
 
-            // 3) Crear una factura para el residente
+            // 3) Crear una factura.jrxml para el residente
             Factura factura = new Factura(residente, LocalDate.now());
             factura.setPeriodoInicio(LocalDate.of(2025, 1, 1));
             factura.setPeriodoFin(LocalDate.of(2025, 1, 31));
 
             em.persist(factura);
 
-            // 4) Añadir líneas a la factura
+            // 4) Añadir líneas a la factura.jrxml
             // Ejemplo: 30 días de estancia individual
             LineaFactura lineaEstancia = new LineaFactura(
                     estanciaIndiv,
@@ -66,7 +66,7 @@ public class TestFactura {
             factura.addLinea(lineaPelu);
             em.persist(lineaPelu);
 
-            // 5) Calcular total de la factura
+            // 5) Calcular total de la factura.jrxml
             BigDecimal total = factura.getLineas().stream()
                     .map(LineaFactura::getImporteTotal)
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
@@ -77,7 +77,7 @@ public class TestFactura {
             em.getTransaction().commit();
 
             System.out.println("Factura creada con ID: " + factura.getId());
-            System.out.println("Total factura: " + factura.getTotal());
+            System.out.println("Total factura.jrxml: " + factura.getTotal());
 
         } catch (Exception e) {
             e.printStackTrace();

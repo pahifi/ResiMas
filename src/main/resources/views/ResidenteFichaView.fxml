@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.ResidenteFichaController"
+            stylesheets="@../styles/residente-ficha.css">
+
+    <!-- CABECERA -->
+    <top>
+        <VBox spacing="6" styleClass="ficha-header">
+            <Label fx:id="lblNombre" styleClass="ficha-title"/>
+            <HBox spacing="15">
+                <Label fx:id="lblDni" styleClass="ficha-subtitle"/>
+                <Label fx:id="lblEstadoBadge" styleClass="ficha-badge"/>
+                <Label fx:id="lblEstadoTexto" styleClass="estado-text"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <TabPane>
+
+            <!-- DATOS PERSONALES -->
+            <Tab text="Datos personales">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="20" styleClass="ficha-section">
+
+                        <!-- DATOS GENERALES -->
+                        <VBox spacing="10">
+                            <Label text="Datos generales" styleClass="section-title"/>
+                            <GridPane fx:id="gridDatosGenerales"
+                                      hgap="30" vgap="12"
+                                      styleClass="grid-form"/>
+                        </VBox>
+
+                        <!-- CONTACTO -->
+                        <VBox spacing="10">
+                            <Label text="Contacto" styleClass="section-title"/>
+                            <GridPane fx:id="gridContacto"
+                                      hgap="30" vgap="12"
+                                      styleClass="grid-form"/>
+                        </VBox>
+
+                        <!-- RESIDENCIA -->
+                        <VBox spacing="10">
+                            <Label text="Información residencial" styleClass="section-title"/>
+                            <GridPane fx:id="gridResidencia"
+                                      hgap="30" vgap="12"
+                                      styleClass="grid-form"/>
+                        </VBox>
+
+                        <!-- OBSERVACIONES -->
+                        <VBox spacing="10">
+                            <Label text="Observaciones" styleClass="section-title"/>
+                            <Label fx:id="lblObservaciones" wrapText="true"
+                                   styleClass="observaciones-box"/>
+                        </VBox>
+
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+
+            <!-- ACTIVIDADES -->
+            <Tab text="Actividades">
+                <VBox spacing="10">
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="+ Inscribir actividad"
+                                onAction="#onInscribirActividad"/>
+                        <Button text="Finalizar actividad"
+                                fx:id="btnFinalizarActividad"
+                                disable="true"
+                                onAction="#onFinalizarActividad"/>
+                        <Button fx:id="btnCrearActividad"
+                                text="+ Crear actividad"
+                                onAction="#onCrearActividad"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaActividades" styleClass="tabla-ficha">
+                        <columns>
+                            <TableColumn fx:id="colActividad" text="Actividad"/>
+                            <TableColumn fx:id="colMonitor" text="Monitor"/>
+                            <TableColumn fx:id="colFechaInscripcion" text="Fecha inscripción"/>
+                            <TableColumn fx:id="colNotasActividad" text="Notas"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+
+            <!-- DIETAS -->
+            <Tab text="Dietas">
+                <VBox spacing="10">
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="+ Nueva dieta"
+                                onAction="#onNuevaDieta"/>
+                        <Button text="Finalizar dieta"
+                                fx:id="btnFinalizarDieta"
+                                disable="true"
+                                onAction="#onFinalizarDieta"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaDietas" styleClass="tabla-ficha">
+                        <columns>
+                            <TableColumn fx:id="colTipoDieta" text="Tipo"/>
+                            <TableColumn fx:id="colInicioDieta" text="Inicio"/>
+                            <TableColumn fx:id="colFinDieta" text="Fin"/>
+                            <TableColumn fx:id="colActivaDieta" text="Activa"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+            <!-- APOYOS -->
+            <Tab text="Apoyos">
+                <VBox spacing="10">
+
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="+ Añadir apoyo"
+                                fx:id="btnInscribirApoyo"
+                                onAction="#onInscribirApoyo"/>
+
+                        <Button text="Finalizar apoyo"
+                                fx:id="btnFinalizarApoyo"
+                                disable="true"
+                                onAction="#onFinalizarApoyo"/>
+
+                        <Button text="+ Crear apoyo"
+                                fx:id="btnCrearApoyo"
+                                onAction="#onCrearApoyo"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaApoyos" styleClass="tabla-ficha">
+                        <columns>
+                            <TableColumn fx:id="colApoyo" text="Apoyo"/>
+                            <TableColumn fx:id="colTipoApoyo" text="Tipo"/>
+                            <TableColumn fx:id="colInicioApoyo" text="Inicio"/>
+                            <TableColumn fx:id="colFinApoyo" text="Fin"/>
+                            <TableColumn fx:id="colIntensidadApoyo" text="Intensidad"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- PIE -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="10">
+            <Button text="Cerrar" onAction="#onCerrar"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

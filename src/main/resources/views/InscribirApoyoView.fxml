@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.InscribirApoyoController"
+            stylesheets="@../styles/form-base.css"
+            styleClass="form-root">
+
+    <top>
+        <VBox styleClass="form-header">
+            <Label text="Asignar apoyo" styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" styleClass="form-content">
+
+            <GridPane hgap="20" vgap="12" styleClass="grid-form">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Apoyo:" styleClass="field-label"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cmbApoyo"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Intensidad:" styleClass="field-label"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtIntensidad"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Observaciones:" styleClass="field-label"
+                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextArea fx:id="txtObservaciones"
+                          prefRowCount="3"
+                          GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="form-footer">
+            <Button text="Cancelar" onAction="#onCerrar" styleClass="btn-secondary"/>
+            <Button text="Guardar" onAction="#onGuardar" styleClass="btn-primary"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

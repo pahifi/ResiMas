@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            stylesheets="@../styles/estadisticas.css"
+            fx:controller="com.residenciamayores.controllers.EstadisticasController"
+            styleClass="stats-root">
+
+    <!-- KPIs -->
+    <top>
+        <HBox spacing="32"
+              alignment="CENTER_LEFT"
+              styleClass="kpi-bar">
+
+            <VBox styleClass="kpi-card" alignment="CENTER">
+                <Label text="Residentes activos" styleClass="kpi-title"/>
+                <Label fx:id="lblTotalResidentes" styleClass="kpi-value"/>
+            </VBox>
+
+            <VBox styleClass="kpi-card" alignment="CENTER">
+                <Label text="Ocupación" styleClass="kpi-title"/>
+                <Label fx:id="lblOcupacion" styleClass="kpi-value"/>
+            </VBox>
+
+            <VBox styleClass="kpi-card" alignment="CENTER">
+                <Label text="Prescripciones activas" styleClass="kpi-title"/>
+                <Label fx:id="lblPrescripciones" styleClass="kpi-value"/>
+            </VBox>
+
+        </HBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <TabPane styleClass="stats-tabs">
+
+            <!-- OCUPACIÓN -->
+            <Tab text="Ocupación">
+                <VBox styleClass="tab-content">
+                    <PieChart fx:id="chartOcupacion"/>
+                    <LineChart fx:id="chartEvolucionResidentes">
+                        <xAxis>
+                            <CategoryAxis label="Mes"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Número de residentes"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+            </Tab>
+
+            <!-- SANITARIA -->
+            <Tab text="Área sanitaria">
+                <VBox styleClass="tab-content">
+                    <BarChart fx:id="chartPrescripciones">
+                        <xAxis>
+                            <CategoryAxis label="Prescripciones"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Cantidad"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </Tab>
+
+            <!-- ACTIVIDADES -->
+            <Tab text="Actividades">
+                <VBox styleClass="tab-content">
+                    <BarChart fx:id="chartActividades">
+                        <xAxis>
+                            <CategoryAxis label="Inscritos"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Inscripciones activas"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>

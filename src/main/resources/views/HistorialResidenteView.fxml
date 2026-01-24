@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.HistorialResidenteController"
+            stylesheets="@../styles/form-base.css"
+            styleClass="form-root">
+
+    <!-- CABECERA -->
+    <top>
+        <VBox styleClass="form-header">
+            <Label fx:id="lblNombre"
+                   text="Historial clínico"
+                   styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <!-- CONTENIDO -->
+    <center>
+        <VBox spacing="16"
+              styleClass="form-content">
+
+            <!-- DATOS RESIDENTE -->
+            <GridPane styleClass="grid-form">
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="DNI:" styleClass="field-label"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblDni"
+                       styleClass="field-value"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Habitación:" styleClass="field-label"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblHabitacion"
+                       styleClass="field-value"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Estado:" styleClass="field-label"
+                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lblEstado"
+                       styleClass="field-value"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- PRESCRIPCIONES -->
+            <VBox spacing="6">
+                <HBox spacing="10">
+                    <Label text="Prescripciones médicas"
+                           styleClass="field-label"/>
+
+                    <Region HBox.hgrow="ALWAYS"/>
+
+                    <Button fx:id="btnNuevaPrescripcion"
+                            text="Nueva prescripción"/>
+                </HBox>
+
+                <TableView fx:id="tablaPrescripciones">
+                    <columns>
+                        <TableColumn fx:id="colFecha" text="Fecha"/>
+                        <TableColumn fx:id="colMedico" text="Médico"/>
+                        <TableColumn fx:id="colDiagnostico" text="Diagnóstico"/>
+                        <TableColumn fx:id="colActiva" text="Activa"/>
+                        <TableColumn fx:id="colNumMedicaciones" text="Medicaciones"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+
+    <!-- PIE -->
+    <bottom>
+        <HBox spacing="10"
+              alignment="CENTER_RIGHT"
+              styleClass="form-footer">
+
+            <Button fx:id="btnAbrirPrescripcion"
+                    text="Abrir"
+                    disable="true"/>
+
+            <Button fx:id="btnEditarPrescripcion"
+                    text="Editar"
+                    disable="true"/>
+
+            <Button fx:id="btnToggleActiva"
+                    text="Activar / Desactivar"
+                    disable="true"/>
+
+            <Button fx:id="btnCerrar"
+                    text="Cerrar"
+                    onAction="#onCerrar"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

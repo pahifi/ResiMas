@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.UsuariosController"
+            stylesheets="@../styles/usuarios.css">
+
+    <!-- FILTROS -->
+    <top>
+        <HBox styleClass="filters-bar">
+            <TextField fx:id="txtBuscar"
+                       promptText="Buscar por usuario"
+                       prefWidth="250"/>
+
+            <ComboBox fx:id="cmbRol"
+                      promptText="Rol"
+                      prefWidth="180"/>
+
+            <Button fx:id="btnLimpiar"
+                    text="Limpiar"/>
+        </HBox>
+    </top>
+
+    <!-- TABLA -->
+    <center>
+        <TableView fx:id="tablaUsuarios">
+            <columns>
+                <TableColumn fx:id="colUsername" text="Usuario"/>
+                <TableColumn fx:id="colRol" text="Rol"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- BARRA INFERIOR -->
+    <bottom>
+        <HBox styleClass="bottom-bar">
+            <Label fx:id="lblSeleccion"
+                   text="Ningún usuario seleccionado"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button fx:id="btnEliminar"
+                    text="Eliminar"
+                    disable="true"/>
+
+            <Button fx:id="btnAbrirFicha"
+                    text="Abrir ficha"
+                    disable="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

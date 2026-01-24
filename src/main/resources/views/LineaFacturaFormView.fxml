@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.LineaFacturaFormController"
+            stylesheets="@../styles/linea-factura-form.css"
+            styleClass="form-root">
+
+    <top>
+        <VBox styleClass="form-header">
+            <Label text="Añadir gasto"
+                   styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="16" styleClass="form-content">
+
+            <GridPane hgap="20" vgap="12" styleClass="grid-form">
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Concepto:"
+                       styleClass="form-label"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtConcepto"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Cantidad:"
+                       styleClass="form-label"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtCantidad"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Precio unitario:"
+                       styleClass="form-label"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtPrecio"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="footer">
+
+            <Button text="Cancelar"
+                    onAction="#onCancelar"/>
+
+            <Button text="Añadir"
+                    onAction="#onGuardar"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

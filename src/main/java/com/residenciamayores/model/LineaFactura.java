@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 /**
- * Línea de factura: un concepto facturado con cantidad y precio unitario
+ * Línea de factura.jrxml: un concepto facturado con cantidad y precio unitario
  *
  * @author Pablo
  */

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.PrescripcionFichaController"
+            stylesheets="@../styles/form-base.css"
+            styleClass="form-root">
+
+    <top>
+        <VBox styleClass="form-header">
+            <Label text="Prescripción médica"
+                   styleClass="form-title"/>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="16"
+              styleClass="form-content">
+
+            <GridPane styleClass="grid-form">
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="140"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Fecha:" styleClass="field-label"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblFecha"
+                       styleClass="field-value"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Médico:" styleClass="field-label"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblMedico"
+                       styleClass="field-value"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Activa:" styleClass="field-label"
+                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lblActiva"
+                       styleClass="field-value"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <VBox spacing="6">
+                <Label text="Diagnóstico"
+                       styleClass="field-label"/>
+
+                <Label fx:id="lblDiagnostico"
+                       wrapText="true"
+                       styleClass="field-value"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Observaciones"
+                       styleClass="field-label"/>
+
+                <Label fx:id="lblObservaciones"
+                       wrapText="true"
+                       styleClass="field-value"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label text="Medicaciones prescritas"
+                       styleClass="field-label"/>
+
+                <TableView fx:id="tablaMedicaciones">
+                    <columns>
+                        <TableColumn fx:id="colMedicamento" text="Medicamento"/>
+                        <TableColumn fx:id="colDosis" text="Dosis"/>
+                        <TableColumn fx:id="colFrecuencia" text="Frecuencia"/>
+                        <TableColumn fx:id="colInicio" text="Inicio"/>
+                        <TableColumn fx:id="colFin" text="Fin"/>
+                        <TableColumn fx:id="colFacturable" text="Facturable"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT"
+              spacing="10"
+              styleClass="form-footer">
+
+            <Button fx:id="btnCancelar"
+                    text="Cancelar"
+                    styleClass="btn-secondary"/>
+
+            <Button fx:id="btnEditar"
+                    text="Editar"
+                    styleClass="btn-primary"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

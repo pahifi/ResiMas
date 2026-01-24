@@ -1,0 +1,37 @@
+.header{
+    -fx-background-color: #4c5caf;
+    -fx-padding: 16 18;
+}
+.title{
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.content{
+    -fx-padding: 14 16;
+}
+.grid .label{
+    -fx-font-weight: bold;
+}
+.footer{
+    -fx-background-color: white;
+    -fx-padding: 12 16;
+    -fx-border-color: #e3e7f2;
+    -fx-border-width: 1 0 0 0;
+}
+.btn-primary{
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.btn-secondary{
+    -fx-background-color: #e9edf7;
+    -fx-text-fill: #2b2b2b;
+    -fx-font-weight: bold;
+    -fx-padding: 8 14;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
