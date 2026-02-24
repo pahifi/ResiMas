@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0"
+            stylesheets="@../styles/loginview.css"
+            styleClass="root-pane"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.residenciamayores.controllers.LoginViewController">
+
+    <children>
+
+        <!-- PANEL CENTRAL -->
+        <VBox alignment="CENTER"
+              layoutX="150" layoutY="75"
+              prefHeight="250" prefWidth="300"
+              spacing="15"
+              styleClass="login-card">
+
+            <Label styleClass="login-title" text="Acceso a ResiMas" />
+
+            <VBox alignment="CENTER_LEFT" spacing="5">
+                <Label text="Usuario" />
+                <TextField fx:id="username"
+                           promptText="Introduzca su usuario"
+                           styleClass="login-field" />
+            </VBox>
+
+            <VBox alignment="CENTER_LEFT" spacing="5">
+                <Label text="Contraseña" />
+                <PasswordField fx:id="password"
+                               promptText="********"
+                               styleClass="login-field" />
+            </VBox>
+
+            <HBox alignment="CENTER" spacing="20">
+                <Button fx:id="cancel"
+                        onAction="#onCancel"
+                        styleClass="btn-cancel"
+                        text="Cancelar" />
+
+                <Button fx:id="btnLogin"
+                        onAction="#onLogin"
+                        styleClass="btn-login"
+                        text="Entrar"
+                        defaultButton="true"/>
+            </HBox>
+
+        </VBox>
+
+
+    </children>
+
+</AnchorPane>
+
+

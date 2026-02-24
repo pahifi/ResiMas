@@ -7,6 +7,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 
+import com.residenciamayores.util.ValidationUtils;
+
 import java.math.BigDecimal;
 
 public class LineaFacturaFormController {
@@ -23,6 +25,9 @@ public class LineaFacturaFormController {
     @FXML
     public void initialize() {
 
+        txtCantidad.setTextFormatter(ValidationUtils.numericInteger());
+        txtPrecio.setTextFormatter(ValidationUtils.numericDecimal());
+
     }
 
     public void setFacturaId(Long facturaId) {
@@ -33,6 +38,17 @@ public class LineaFacturaFormController {
     private void onGuardar() {
 
         try {
+
+            if (txtCantidad.getText().isBlank()) {
+                mostrarError("La cantidad es obligatoria.");
+                return;
+            }
+
+            if (txtPrecio.getText().isBlank()) {
+                mostrarError("El precio unitario es obligatorio.");
+                return;
+            }
+
             BigDecimal cantidad = new BigDecimal(txtCantidad.getText());
             BigDecimal precio = new BigDecimal(txtPrecio.getText());
 
@@ -46,6 +62,8 @@ public class LineaFacturaFormController {
 
             cerrar();
 
+        } catch (NumberFormatException e) {
+            mostrarError("Formato numérico incorrecto.");
         } catch (Exception e) {
             mostrarError(e.getMessage());
         }

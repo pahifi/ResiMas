@@ -238,6 +238,22 @@ public class HabitacionesController {
         Habitacion h = tablaHabitaciones.getSelectionModel().getSelectedItem();
         if (h == null) return;
 
+        Habitacion completa = habitacionService.obtenerPorIdConResidentes(h.getId());
+
+        if (completa.getResidentesActuales() != null
+                && !completa.getResidentesActuales().isEmpty()) {
+
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Habitación ocupada");
+            alert.setHeaderText(null);
+            alert.setContentText(
+                    "La habitación está ocupada. Desalójela primero antes de editar la habitación."
+            );
+            alert.initOwner(tablaHabitaciones.getScene().getWindow());
+            alert.showAndWait();
+            return;
+        }
+
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/views/HabitacionFormView.fxml")
@@ -261,6 +277,7 @@ public class HabitacionesController {
             e.printStackTrace();
         }
     }
+
 
 
     public void refrescar() {

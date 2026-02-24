@@ -1,0 +1,46 @@
+/* Fondo general */
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom, #dfe9f3, #ffffff);
+}
+
+/* Tarjeta del login */
+.login-card {
+    -fx-background-color: white;
+    -fx-padding: 25;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.20), 15, 0, 0, 3);
+}
+
+/* Título */
+.login-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Campos */
+.login-field {
+    -fx-pref-width: 220;
+}
+
+/* Botón login */
+.btn-login {
+    -fx-background-color: #4c5caf;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+}
+
+.btn-login:hover {
+    -fx-background-color: #38409a;
+}
+
+/* Botón cancelar */
+.btn-cancel {
+    -fx-background-color: #cccccc;
+    -fx-background-radius: 5;
+}
+
+.btn-cancel:hover {
+    -fx-background-color: #bbbbbb;
+}

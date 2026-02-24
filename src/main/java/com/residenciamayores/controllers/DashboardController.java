@@ -101,8 +101,9 @@ public class DashboardController {
 
     private void cargarSeccion(SeccionMenu seccion) {
         try {
+
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/views/" + seccion.name() + "View.fxml")
+                    getClass().getResource("/views/" + seccion.fxml)
             );
             System.out.println("/views/" + seccion.texto + "View.fxml");
             Node vista = loader.load();

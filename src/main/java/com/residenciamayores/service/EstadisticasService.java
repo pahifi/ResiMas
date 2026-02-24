@@ -3,6 +3,7 @@ package com.residenciamayores.service;
 import com.residenciamayores.model.*;
 import com.residenciamayores.repository.*;
 
+import java.math.BigDecimal;
 import java.time.YearMonth;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -13,6 +14,8 @@ public class EstadisticasService {
     private final HabitacionRepository habitacionRepo = new HabitacionRepository();
     private final PrescripcionMedicaRepository prescripcionRepo = new PrescripcionMedicaRepository();
     private final ActividadRepository actividadRepo = new ActividadRepository();
+    private final FacturaRepository facturaRepo = new FacturaRepository();
+
 
     /* ===== KPIs ===== */
 
@@ -104,5 +107,44 @@ public class EstadisticasService {
 
         return map;
     }
+
+    /* ===== FACTURACION ===== */
+
+    public Map<YearMonth, BigDecimal> facturacionPorMes() {
+
+        Map<YearMonth, BigDecimal> resultado = new LinkedHashMap<>();
+
+        for (Object[] row : facturaRepo.totalFacturadoPorMes()) {
+
+            int year = (Integer) row[0];
+            int month = (Integer) row[1];
+            BigDecimal total = (BigDecimal) row[2];
+
+            YearMonth ym = YearMonth.of(year, month);
+            resultado.put(ym, total);
+        }
+
+        return resultado;
+    }
+
+
+    public BigDecimal totalFacturadoUltimoMes() {
+
+        Map<YearMonth, BigDecimal> facturacion = facturacionPorMes();
+
+        if (facturacion.isEmpty()) {
+            return BigDecimal.ZERO;
+        }
+
+        YearMonth ultimoMes = facturacion.keySet()
+                .stream()
+                .max(YearMonth::compareTo)
+                .orElse(null);
+
+        return ultimoMes != null
+                ? facturacion.getOrDefault(ultimoMes, BigDecimal.ZERO)
+                : BigDecimal.ZERO;
+    }
+
 
 }

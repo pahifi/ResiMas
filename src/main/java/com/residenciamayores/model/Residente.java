@@ -46,9 +46,6 @@ public class Residente {
     @Column(length = 1000)
     private String observaciones;
 
-    @OneToMany(mappedBy = "residente", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ResidenteAlergia> alergias = new ArrayList();
-
     @ManyToOne
     @JoinColumn(name = "habitacion_actual_id")
     private Habitacion habitacionActual;
@@ -192,14 +189,6 @@ public class Residente {
 
     public void setObservaciones(String observaciones) {
         this.observaciones = observaciones;
-    }
-
-    public List<ResidenteAlergia> getAlergias() {
-        return alergias;
-    }
-
-    public void removeAlergia(Alergia alergia) {
-        alergias.removeIf(ra -> ra.getAlergia().equals(alergia));
     }
 
     public Habitacion getHabitacionActual() {

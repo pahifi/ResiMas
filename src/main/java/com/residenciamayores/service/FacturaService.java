@@ -193,6 +193,8 @@ public class FacturaService {
             params.put("periodo",
                     factura.getPeriodoInicio() + " - " + factura.getPeriodoFin());
             params.put("total", factura.getTotal().toString());
+            params.put("numeroFactura", factura.getId().toString());
+
 
             JRBeanCollectionDataSource dataSource =
                     new JRBeanCollectionDataSource(factura.getLineas());

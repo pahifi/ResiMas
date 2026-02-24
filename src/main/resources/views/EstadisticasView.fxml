@@ -31,6 +31,11 @@
                 <Label fx:id="lblPrescripciones" styleClass="kpi-value"/>
             </VBox>
 
+            <VBox styleClass="kpi-card" alignment="CENTER">
+                <Label text="Facturación último mes" styleClass="kpi-title"/>
+                <Label fx:id="lblFacturacionMes" styleClass="kpi-value"/>
+            </VBox>
+
         </HBox>
     </top>
 
@@ -78,6 +83,20 @@
                             <NumberAxis label="Inscripciones activas"/>
                         </yAxis>
                     </BarChart>
+                </VBox>
+            </Tab>
+
+            <!-- FACTURACIÓN -->
+            <Tab text="Facturación">
+                <VBox styleClass="tab-content">
+                    <LineChart fx:id="chartFacturacion">
+                        <xAxis>
+                            <CategoryAxis label="Mes"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Total facturado (€)"/>
+                        </yAxis>
+                    </LineChart>
                 </VBox>
             </Tab>
 

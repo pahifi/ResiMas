@@ -12,111 +12,187 @@
               topMargin="40"
               bottomMargin="40">
 
-    <!-- ===== PARÁMETROS ===== -->
+    <!-- ================= PARÁMETROS ================= -->
     <parameter name="residenteNombre" class="java.lang.String"/>
     <parameter name="residenteDni" class="java.lang.String"/>
     <parameter name="fechaEmision" class="java.lang.String"/>
     <parameter name="periodo" class="java.lang.String"/>
+    <parameter name="numeroFactura" class="java.lang.String"/>
     <parameter name="total" class="java.lang.String"/>
 
-    <!-- ===== CAMPOS (líneas) ===== -->
+    <!-- ================= CAMPOS ================= -->
     <field name="concepto" class="java.lang.String"/>
     <field name="cantidad" class="java.math.BigDecimal"/>
     <field name="precioUnitario" class="java.math.BigDecimal"/>
     <field name="importeTotal" class="java.math.BigDecimal"/>
 
-    <!-- ===== TÍTULO ===== -->
+    <!-- ================= TÍTULO ================= -->
     <title>
-        <band height="60">
-            <textField>
-                <reportElement x="0" y="0" width="515" height="30"/>
-                <textElement textAlignment="Center">
-                    <font size="18" isBold="true"/>
+        <band height="80">
+
+            <!-- Nombre residencia -->
+            <staticText>
+                <reportElement x="0" y="0" width="350" height="24"/>
+                <textElement>
+                    <font size="16" isBold="true"/>
                 </textElement>
-                <textFieldExpression><![CDATA["FACTURA"]]></textFieldExpression>
+                <text><![CDATA[Residencia San Gabriel]]></text>
+            </staticText>
+
+            <!-- Datos fiscales -->
+            <staticText>
+                <reportElement x="0" y="26" width="350" height="40"/>
+                <text><![CDATA[
+CIF: B12345678
+C/ Mayor 12 · 49001 Zamora
+Tel: 980 000 000
+]]></text>
+            </staticText>
+
+            <!-- FACTURA -->
+            <staticText>
+                <reportElement x="380" y="0" width="135" height="24"/>
+                <textElement textAlignment="Right">
+                    <font size="16" isBold="true"/>
+                </textElement>
+                <text><![CDATA[FACTURA]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="380" y="28" width="135" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Nº: " + $P{numeroFactura}]]></textFieldExpression>
             </textField>
+
+            <textField>
+                <reportElement x="380" y="46" width="135" height="16"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["Fecha: " + $P{fechaEmision}]]></textFieldExpression>
+            </textField>
+
         </band>
     </title>
 
-    <!-- ===== CABECERA ===== -->
+    <!-- ================= DATOS RESIDENTE ================= -->
     <pageHeader>
-        <band height="80">
+        <band height="70">
+
+            <rectangle>
+                <reportElement x="0" y="0" width="515" height="60"/>
+            </rectangle>
+
             <textField>
-                <reportElement x="0" y="0" width="300" height="20"/>
+                <reportElement x="10" y="8" width="300" height="18"/>
                 <textFieldExpression><![CDATA["Residente: " + $P{residenteNombre}]]></textFieldExpression>
             </textField>
 
             <textField>
-                <reportElement x="0" y="20" width="300" height="20"/>
+                <reportElement x="10" y="28" width="300" height="18"/>
                 <textFieldExpression><![CDATA["DNI: " + $P{residenteDni}]]></textFieldExpression>
             </textField>
 
             <textField>
-                <reportElement x="320" y="0" width="195" height="20"/>
-                <textFieldExpression><![CDATA["Fecha: " + $P{fechaEmision}]]></textFieldExpression>
-            </textField>
-
-            <textField>
-                <reportElement x="320" y="20" width="195" height="20"/>
+                <reportElement x="330" y="18" width="170" height="18"/>
+                <textElement textAlignment="Right"/>
                 <textFieldExpression><![CDATA["Periodo: " + $P{periodo}]]></textFieldExpression>
             </textField>
+
         </band>
     </pageHeader>
 
-    <!-- ===== CABECERA TABLA ===== -->
+    <!-- ================= CABECERA TABLA ================= -->
     <columnHeader>
-        <band height="20">
+        <band height="22">
+
             <staticText>
-                <reportElement x="0" y="0" width="200" height="20"/>
+                <reportElement x="0" y="0" width="220" height="22"/>
+                <textElement>
+                    <font isBold="true"/>
+                </textElement>
                 <text><![CDATA[Concepto]]></text>
             </staticText>
-            <staticText>
-                <reportElement x="200" y="0" width="80" height="20"/>
-                <text><![CDATA[Cantidad]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="280" y="0" width="100" height="20"/>
-                <text><![CDATA[Precio]]></text>
-            </staticText>
-            <staticText>
-                <reportElement x="380" y="0" width="135" height="20"/>
-                <text><![CDATA[Importe]]></text>
-            </staticText>
-        </band>
-    </columnHeader>
 
-    <!-- ===== DETALLE ===== -->
-    <detail>
-        <band height="20">
-            <textField>
-                <reportElement x="0" y="0" width="200" height="20"/>
-                <textFieldExpression><![CDATA[$F{concepto}]]></textFieldExpression>
-            </textField>
-            <textField>
-                <reportElement x="200" y="0" width="80" height="20"/>
-                <textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
-            </textField>
-            <textField>
-                <reportElement x="280" y="0" width="100" height="20"/>
-                <textFieldExpression><![CDATA[$F{precioUnitario}]]></textFieldExpression>
-            </textField>
-            <textField>
-                <reportElement x="380" y="0" width="135" height="20"/>
-                <textFieldExpression><![CDATA[$F{importeTotal}]]></textFieldExpression>
-            </textField>
-        </band>
-    </detail>
+            <staticText>
+                <reportElement x="220" y="0" width="70" height="22"/>
+                <textElement textAlignment="Center">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Cant.]]></text>
+            </staticText>
 
-    <!-- ===== PIE ===== -->
-    <summary>
-        <band height="40">
-            <textField>
-                <reportElement x="280" y="10" width="235" height="20"/>
+            <staticText>
+                <reportElement x="290" y="0" width="100" height="22"/>
                 <textElement textAlignment="Right">
                     <font isBold="true"/>
                 </textElement>
+                <text><![CDATA[Precio]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="390" y="0" width="125" height="22"/>
+                <textElement textAlignment="Right">
+                    <font isBold="true"/>
+                </textElement>
+                <text><![CDATA[Importe]]></text>
+            </staticText>
+
+        </band>
+    </columnHeader>
+
+    <!-- ================= DETALLE ================= -->
+    <detail>
+        <band height="20">
+
+            <textField>
+                <reportElement x="0" y="0" width="220" height="20"/>
+                <textFieldExpression><![CDATA[$F{concepto}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="220" y="0" width="70" height="20"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="290" y="0" width="100" height="20"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{precioUnitario}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="390" y="0" width="125" height="20"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA[$F{importeTotal}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+    <!-- ================= RESUMEN ================= -->
+    <summary>
+        <band height="60">
+
+            <line>
+                <reportElement x="300" y="0" width="215" height="1"/>
+            </line>
+
+            <textField>
+                <reportElement x="300" y="10" width="215" height="22"/>
+                <textElement textAlignment="Right">
+                    <font size="14" isBold="true"/>
+                </textElement>
                 <textFieldExpression><![CDATA["TOTAL: " + $P{total} + " €"]]></textFieldExpression>
             </textField>
+
+            <staticText>
+                <reportElement x="0" y="40" width="515" height="16"/>
+                <textElement textAlignment="Center">
+                    <font size="9"/>
+                </textElement>
+                <text><![CDATA[Factura exenta de IVA según normativa vigente.]]></text>
+            </staticText>
+
         </band>
     </summary>
 

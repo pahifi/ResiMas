@@ -4,6 +4,7 @@ import com.residenciamayores.model.EstadoHabitacion;
 import com.residenciamayores.model.Habitacion;
 import com.residenciamayores.model.TipoHabitacion;
 import com.residenciamayores.service.HabitacionFormService;
+import com.residenciamayores.util.ValidationUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -26,6 +27,15 @@ public class HabitacionFormController {
 
     @FXML
     public void initialize() {
+        txtNumero.setTextFormatter(
+                ValidationUtils.numericInteger()
+        );
+        txtPlanta.setTextFormatter(
+                ValidationUtils.numericInteger()
+        );
+        txtCapacidad.setTextFormatter(
+                ValidationUtils.numericInteger()
+        );
         cmbTipo.getItems().setAll(TipoHabitacion.values());
         cmbEstado.getItems().setAll(EstadoHabitacion.values());
         cmbEstado.setValue(EstadoHabitacion.DISPONIBLE);

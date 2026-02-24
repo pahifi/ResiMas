@@ -3,6 +3,7 @@ package com.residenciamayores.controllers;
 import com.residenciamayores.model.Medicacion;
 import com.residenciamayores.model.ViaAdministracion;
 import com.residenciamayores.service.MedicacionService;
+import com.residenciamayores.util.ValidationUtils;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -25,6 +26,9 @@ public class MedicacionFormController {
 
     @FXML
     public void initialize() {
+        txtPrecio.setTextFormatter(
+                ValidationUtils.numericDecimal()
+        );
         cmbVia.getItems().setAll(ViaAdministracion.values());
     }
 

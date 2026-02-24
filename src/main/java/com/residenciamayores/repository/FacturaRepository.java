@@ -1,5 +1,6 @@
 package com.residenciamayores.repository;
 
+import com.residenciamayores.model.EstadoFactura;
 import com.residenciamayores.model.Factura;
 import com.residenciamayores.util.JPAUtil;
 import jakarta.persistence.EntityManager;
@@ -86,4 +87,26 @@ public class FacturaRepository {
             em.close();
         }
     }
+
+    public List<Object[]> totalFacturadoPorMes() {
+        EntityManager em = JPAUtil.getEntityManager();
+        try {
+            return em.createQuery("""
+            SELECT
+                YEAR(f.periodoFin),
+                MONTH(f.periodoFin),
+                SUM(f.total)
+            FROM Factura f
+            WHERE f.estado = :estado
+              AND f.periodoFin IS NOT NULL
+            GROUP BY YEAR(f.periodoFin), MONTH(f.periodoFin)
+            ORDER BY YEAR(f.periodoFin), MONTH(f.periodoFin)
+        """, Object[].class)
+                    .setParameter("estado", EstadoFactura.EMITIDA)
+                    .getResultList();
+        } finally {
+            em.close();
+        }
+    }
+
 }

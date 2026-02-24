@@ -3,9 +3,6 @@
     <persistence-unit name="resimasPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>com.residenciamayores.model.Residente</class>
-        <class>com.residenciamayores.model.Alergia</class>
-        <class>com.residenciamayores.model.ResidenteAlergiaId</class>
-        <class>com.residenciamayores.model.ResidenteAlergia</class>
         <class>com.residenciamayores.model.Habitacion</class>
         <class>com.residenciamayores.model.MovimientoHabitacion</class>
         <class>com.residenciamayores.model.EstadoHabitacion</class>

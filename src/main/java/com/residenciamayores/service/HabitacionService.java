@@ -225,5 +225,10 @@ public class HabitacionService {
                 .toList();
     }
 
+    public boolean estaOcupada(Long habitacionId) {
+        Habitacion h = habitacionRepo.findByIdWithResidentes(habitacionId);
+        return h.getResidentesActuales() != null && !h.getResidentesActuales().isEmpty();
+    }
+
 
 }
