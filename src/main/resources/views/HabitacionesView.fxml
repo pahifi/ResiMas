@@ -8,7 +8,6 @@
             stylesheets="@../styles/habitaciones.css"
             fx:controller="com.residenciamayores.controllers.HabitacionesController">
 
-    <!-- FILTROS -->
     <top>
         <HBox spacing="10"
               alignment="CENTER_LEFT"
@@ -36,7 +35,6 @@
         </HBox>
     </top>
 
-    <!-- TABLA -->
     <center>
         <TableView fx:id="tablaHabitaciones">
             <columns>
@@ -51,7 +49,6 @@
         </TableView>
     </center>
 
-    <!-- BARRA INFERIOR -->
     <bottom>
         <HBox spacing="15"
               alignment="CENTER_LEFT"

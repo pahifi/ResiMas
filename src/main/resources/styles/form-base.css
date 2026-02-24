@@ -1,15 +1,10 @@
-/* =========================
-   FORM BASE – RESIMAS
-   ========================= */
 
-/* CONTENEDOR */
 .form-root {
     -fx-padding: 20;
     -fx-background-color: #f5f7fb;
     -fx-font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* CABECERA */
 .form-header {
     -fx-padding: 0 0 12 0;
 }
@@ -20,13 +15,12 @@
     -fx-text-fill: #4c5caf;
 }
 
-/* GRID */
+
 .grid-form {
     -fx-hgap: 20;
     -fx-vgap: 12;
 }
 
-/* LABELS */
 .field-label,
 .form-label,
 .grid-form .label {
@@ -35,7 +29,6 @@
     -fx-font-size: 12px;
 }
 
-/* CAMPOS */
 .text-field,
 .combo-box,
 .text-area {
@@ -56,19 +49,17 @@
     -fx-background-radius: 6;
 }
 
-/* FOCUS */
+
 .text-field:focused,
 .combo-box:focused,
 .text-area:focused {
     -fx-border-color: #4c5caf;
 }
 
-/* FOOTER */
 .form-footer {
     -fx-padding: 12 0 0 0;
 }
 
-/* BOTONES */
 .btn-primary {
     -fx-background-color: #4c5caf;
     -fx-text-fill: white;

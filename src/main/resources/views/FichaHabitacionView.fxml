@@ -9,7 +9,6 @@
             stylesheets="@../styles/form-base.css"
             styleClass="form-root">
 
-    <!-- CABECERA -->
     <top>
         <VBox styleClass="form-header">
             <Label text="Detalle de habitación"
@@ -17,11 +16,9 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <VBox spacing="16" styleClass="form-content">
 
-            <!-- DATOS PRINCIPALES -->
             <GridPane styleClass="grid-form">
 
                 <columnConstraints>
@@ -85,7 +82,6 @@
 
             </GridPane>
 
-            <!-- RESIDENTES -->
             <VBox spacing="6">
                 <Label text="Residentes actuales"
                        styleClass="field-label"/>
@@ -98,7 +94,6 @@
 
             </VBox>
 
-            <!-- OBSERVACIONES -->
             <VBox spacing="6">
                 <Label text="Observaciones"
                        styleClass="field-label"/>
@@ -111,7 +106,6 @@
         </VBox>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox alignment="CENTER_RIGHT"
               spacing="10"

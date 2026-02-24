@@ -9,7 +9,6 @@
             stylesheets="@../styles/form-base.css"
             styleClass="form-root">
 
-    <!-- CABECERA -->
     <top>
         <VBox styleClass="form-header">
             <Label text="Detalle de dieta"
@@ -17,7 +16,6 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <VBox spacing="16" styleClass="form-content">
 
@@ -30,7 +28,6 @@
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
 
-                <!-- FILA 0 -->
                 <Label text="Tipo:"
                        styleClass="field-label"
                        GridPane.rowIndex="0"
@@ -41,7 +38,6 @@
                        GridPane.rowIndex="0"
                        GridPane.columnIndex="1"/>
 
-                <!-- FILA 1 -->
                 <Label text="Inicio:"
                        styleClass="field-label"
                        GridPane.rowIndex="1"
@@ -52,7 +48,6 @@
                        GridPane.rowIndex="1"
                        GridPane.columnIndex="1"/>
 
-                <!-- FILA 2 -->
                 <Label text="Fin:"
                        styleClass="field-label"
                        GridPane.rowIndex="2"
@@ -65,7 +60,6 @@
 
             </GridPane>
 
-            <!-- OBSERVACIONES -->
             <VBox spacing="6">
                 <Label text="Observaciones"
                        styleClass="field-label"/>
@@ -79,7 +73,6 @@
         </VBox>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox alignment="CENTER_RIGHT"
               spacing="10"

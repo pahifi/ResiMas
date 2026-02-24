@@ -71,7 +71,6 @@ public class Residente {
     @OneToMany(mappedBy = "residente", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<EstadoResidenteHistorial> historialEstado = new ArrayList<>();
 
-    // CONSTRUCTORES
     public Residente() {
     }
 
@@ -82,7 +81,6 @@ public class Residente {
         this.estado = EstadoResidente.ACTIVO;
     }
 
-    // GETTERS Y SETTERS
     public Long getId() {
         return id;
     }

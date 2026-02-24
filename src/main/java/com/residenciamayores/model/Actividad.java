@@ -25,7 +25,6 @@ public class Actividad {
     @Column(length = 500)
     private String descripcion;
 
-    // Relación con inscripciones
     @OneToMany(mappedBy = "actividad", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ActividadInscripcion> inscripciones = new ArrayList<>();
 
@@ -35,7 +34,6 @@ public class Actividad {
         this.nombre = nombre;
     }
 
-    // Getters y Setters
 
     public Long getId() {
         return id;

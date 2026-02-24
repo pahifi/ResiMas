@@ -30,13 +30,11 @@ public class MovimientoHabitacion {
 
     @Column(length = 500)
     private String motivo;
-    
-    //CONSTRUCTOR
+
 
     public MovimientoHabitacion() {
     }
 
-    // GETTERS y SETTERS...
     
     public Long getId() {
         return id;

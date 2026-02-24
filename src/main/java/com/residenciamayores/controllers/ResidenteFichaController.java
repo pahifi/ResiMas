@@ -16,14 +16,12 @@ import static javafx.scene.control.TableView.*;
 
 public class ResidenteFichaController {
 
-    // CABECERA
     @FXML private Label lblNombre;
     @FXML private Label lblDni;
     @FXML private Label lblEstadoBadge;
     @FXML private Label lblEstadoTexto;
 
 
-    // DATOS
     @FXML private GridPane gridDatos;
     @FXML private GridPane gridDatosGenerales;
     @FXML private GridPane gridContacto;
@@ -31,7 +29,6 @@ public class ResidenteFichaController {
     @FXML private Label lblObservaciones;
 
 
-    // ACTIVIDADES
     @FXML private TableView<ActividadInscripcion> tablaActividades;
     @FXML private TableColumn<ActividadInscripcion, String> colActividad;
     @FXML private TableColumn<ActividadInscripcion, String> colMonitor;
@@ -41,7 +38,6 @@ public class ResidenteFichaController {
     @FXML private Button btnCrearActividad;
 
 
-    // DIETAS
     @FXML private TableView<DietaHistorial> tablaDietas;
     @FXML private TableColumn<DietaHistorial, String> colTipoDieta;
     @FXML private TableColumn<DietaHistorial, String> colInicioDieta;
@@ -49,7 +45,6 @@ public class ResidenteFichaController {
     @FXML private TableColumn<DietaHistorial, String> colActivaDieta;
     @FXML private Button btnFinalizarDieta;
 
-    // APOYOS
     @FXML private TableView<ApoyoResidente> tablaApoyos;
     @FXML private TableColumn<ApoyoResidente, String> colApoyo;
     @FXML private TableColumn<ApoyoResidente, String> colTipoApoyo;
@@ -68,7 +63,6 @@ public class ResidenteFichaController {
     @FXML
     public void initialize() {
 
-        // ACTIVIDADES
         colActividad.setCellValueFactory(c ->
                 new javafx.beans.property.SimpleStringProperty(
                         c.getValue().getActividad().getNombre()
@@ -90,7 +84,6 @@ public class ResidenteFichaController {
                 )
         );
 
-        // DIETAS
         colTipoDieta.setCellValueFactory(c ->
                 new javafx.beans.property.SimpleStringProperty(
                         c.getValue().getTipo().name()
@@ -112,7 +105,6 @@ public class ResidenteFichaController {
                 )
         );
 
-        // APOYOS
         colApoyo.setCellValueFactory(c ->
                 new javafx.beans.property.SimpleStringProperty(
                         c.getValue().getApoyo().getNombre()
@@ -197,28 +189,23 @@ public class ResidenteFichaController {
 
         Residente r = service.obtenerResidente(residenteId);
 
-        // CABECERA
         lblNombre.setText(r.getNombre() + " " + r.getApellidos());
         lblDni.setText("DNI: " + r.getDni());
 
-        // LIMPIAR GRIDS
         gridDatosGenerales.getChildren().clear();
         gridContacto.getChildren().clear();
         gridResidencia.getChildren().clear();
 
-        // DATOS GENERALES
         addDato(gridDatosGenerales, "Fecha nacimiento", r.getFechaNacimiento(), 0);
         addDato(gridDatosGenerales, "Fecha ingreso", r.getFechaIngreso(), 1);
         addDato(gridDatosGenerales, "Estado", r.getEstado(), 2);
         addDato(gridDatosGenerales, "Dependencia", r.getGradoDependencia(), 3);
 
-        // CONTACTO
         addDato(gridContacto, "Teléfono", r.getTelefono(), 0);
         addDato(gridContacto, "Dirección", r.getDireccion(), 1);
         addDato(gridContacto, "Persona contacto", r.getPersonaContacto(), 2);
         addDato(gridContacto, "Tel. contacto", r.getTelefonoContacto(), 3);
 
-        // RESIDENCIA
         addDato(
                 gridResidencia,
                 "Habitación",
@@ -226,24 +213,19 @@ public class ResidenteFichaController {
                 0
         );
 
-        // OBSERVACIONES
         lblObservaciones.setText(
                 r.getObservaciones() != null ? r.getObservaciones() : "-"
         );
 
-        // TABLAS
         tablaActividades.getItems().setAll(service.obtenerActividades(residenteId));
         tablaDietas.getItems().setAll(service.obtenerDietas(residenteId));
         tablaApoyos.getItems().setAll(service.obtenerApoyos(residenteId));
 
-        //DIETAS
         configurarSeleccionDieta();
 
-        //PINTAR ESTADO
 
         pintarEstado(r.getEstado());
 
-        //CONFIGURAR BOTON DE AÑADIR ACTIVIDAD
         configurarPermisos();
 
     }
@@ -433,11 +415,9 @@ public class ResidenteFichaController {
         boolean esSanitario = rol == RolUsuario.SANITARIO;
         boolean esAdminODir = rol == RolUsuario.ADMINISTRACION || rol == RolUsuario.DIRECCION;
 
-        // ACTIVIDADES
         btnCrearActividad.setVisible(esAdminODir);
         btnCrearActividad.setManaged(esAdminODir);
 
-        // APOYOS (SOLO SANITARIO)
         btnInscribirApoyo.setVisible(esSanitario);
         btnInscribirApoyo.setManaged(esSanitario);
 

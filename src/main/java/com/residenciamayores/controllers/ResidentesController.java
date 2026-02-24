@@ -24,13 +24,11 @@ import java.util.function.Consumer;
 
 public class ResidentesController {
 
-    // ===== FILTROS =====
     @FXML private TextField txtBuscar;
     @FXML private ComboBox<EstadoResidente> cmbEstado;
     @FXML private ComboBox<String> cmbHabitacion;
     @FXML private Button btnLimpiar;
 
-    // ===== TABLA =====
     @FXML private TableView<Residente> tablaResidentes;
     @FXML private TableColumn<Residente, String> colNombre;
     @FXML private TableColumn<Residente, String> colHabitacion;
@@ -38,7 +36,6 @@ public class ResidentesController {
     @FXML private TableColumn<Residente, String> colDependencia;
     @FXML private TableColumn<Residente, String> colIngreso;
 
-    // ===== BARRA INFERIOR =====
     @FXML private Label lblSeleccion;
     @FXML private Button btnAbrirFicha;
     @FXML private Button btnHistorial;
@@ -64,7 +61,6 @@ public class ResidentesController {
 
     }
 
-    // ================= TABLA =================
 
     private void configurarTabla() {
 
@@ -112,7 +108,6 @@ public class ResidentesController {
         tablaResidentes.setItems(residentes);
     }
 
-    // ================= CARGA BD =================
 
     private void cargarResidentes() {
         residentes.clear();
@@ -123,7 +118,6 @@ public class ResidentesController {
     }
 
 
-    // ================= SELECCIÓN =================
 
     private void configurarSeleccion() {
 
@@ -159,7 +153,6 @@ public class ResidentesController {
         }
     }
 
-    // ================= ACCIONES =================
 
     private void configurarAcciones() {
 
@@ -245,7 +238,6 @@ public class ResidentesController {
         stage.initOwner(tablaResidentes.getScene().getWindow());
         stage.showAndWait();
 
-        // refresca lista al cerrar
         refrescar();
     }
 

@@ -10,7 +10,6 @@
             fx:controller="com.residenciamayores.controllers.EstadisticasController"
             styleClass="stats-root">
 
-    <!-- KPIs -->
     <top>
         <HBox spacing="32"
               alignment="CENTER_LEFT"
@@ -39,11 +38,9 @@
         </HBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <TabPane styleClass="stats-tabs">
 
-            <!-- OCUPACIÓN -->
             <Tab text="Ocupación">
                 <VBox styleClass="tab-content">
                     <PieChart fx:id="chartOcupacion"/>
@@ -58,7 +55,6 @@
                 </VBox>
             </Tab>
 
-            <!-- SANITARIA -->
             <Tab text="Área sanitaria">
                 <VBox styleClass="tab-content">
                     <BarChart fx:id="chartPrescripciones">
@@ -72,7 +68,6 @@
                 </VBox>
             </Tab>
 
-            <!-- ACTIVIDADES -->
             <Tab text="Actividades">
                 <VBox styleClass="tab-content">
                     <BarChart fx:id="chartActividades">
@@ -86,7 +81,6 @@
                 </VBox>
             </Tab>
 
-            <!-- FACTURACIÓN -->
             <Tab text="Facturación">
                 <VBox styleClass="tab-content">
                     <LineChart fx:id="chartFacturacion">

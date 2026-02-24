@@ -26,7 +26,6 @@ public class ActividadInscripcion {
     @JoinColumn(name = "actividad_id", nullable = false)
     private Actividad actividad;
 
-    // Datos opcionales
     private LocalDate fechaInscripcion;
 
     private LocalDate fechaFin;
@@ -46,7 +45,6 @@ public class ActividadInscripcion {
         this.activa = true;
     }
 
-    // Getters y Setters
 
     public Long getId() {
         return id;

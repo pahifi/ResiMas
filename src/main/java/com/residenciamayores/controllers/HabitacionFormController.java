@@ -23,7 +23,7 @@ public class HabitacionFormController {
 
     private final HabitacionFormService service = new HabitacionFormService();
 
-    private Habitacion habitacion; // null = nueva | no null = edición
+    private Habitacion habitacion;
 
     @FXML
     public void initialize() {
@@ -41,14 +41,12 @@ public class HabitacionFormController {
         cmbEstado.setValue(EstadoHabitacion.DISPONIBLE);
     }
 
-    // ===== MODO NUEVO =====
     public void setModoNuevo() {
         habitacion = null;
         lblTitulo.setText("Nueva habitación");
         cmbEstado.setValue(EstadoHabitacion.DISPONIBLE);
     }
 
-    // ===== MODO EDICIÓN =====
     public void setModoEdicion(Long habitacionId) {
 
         habitacion = service.obtenerPorId(habitacionId);

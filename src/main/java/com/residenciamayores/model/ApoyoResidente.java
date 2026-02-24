@@ -36,7 +36,6 @@ public class ApoyoResidente {
     @Column(length = 500)
     private String observaciones;
 
-    //  CONSTRUCTORES 
     public ApoyoResidente() {
     }
 
@@ -45,7 +44,6 @@ public class ApoyoResidente {
         this.apoyo = apoyo;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

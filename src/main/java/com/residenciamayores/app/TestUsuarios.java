@@ -17,7 +17,6 @@ public class TestUsuarios {
         try {
             em.getTransaction().begin();
 
-            // Crear usuarios de ejemplo
             Usuario u1 = new Usuario(
                     "admin",
                     PasswordUtil.codificarPassword("admin123"),

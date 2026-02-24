@@ -2,7 +2,6 @@
     -fx-background-color: #f5f7fb;
 }
 
-/* ===== CABECERA ===== */
 .form-header {
     -fx-background-color: #4c5caf;  /* azul corporativo */
     -fx-padding: 18 20;
@@ -19,12 +18,10 @@
     -fx-font-size: 13px;
 }
 
-/* ===== CONTENIDO ===== */
 .form-content {
     -fx-padding: 18 20;
 }
 
-/* Secciones (tarjetas) */
 .form-card {
     -fx-background-color: white;
     -fx-padding: 16;
@@ -34,20 +31,17 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0.2, 0, 2);
 }
 
-/* Títulos de sección */
 .form-section-title {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-text-fill: #4c5caf;
 }
 
-/* Labels de campos */
 .form-label {
     -fx-text-fill: #2d2d2d;
     -fx-font-weight: bold;
 }
 
-/* Inputs */
 .text-field,
 .text-area,
 .combo-box,
@@ -63,7 +57,6 @@
     -fx-padding: 8;
 }
 
-/* Focus */
 .text-field:focused,
 .text-area:focused,
 .combo-box:focused,
@@ -72,13 +65,11 @@
     -fx-border-width: 1.2;
 }
 
-/* Hint de obligatoriedad */
 .required {
     -fx-text-fill: #d32f2f;
     -fx-font-weight: bold;
 }
 
-/* ===== MENSAJES ===== */
 .form-error {
     -fx-text-fill: #d32f2f;
     -fx-font-weight: bold;
@@ -89,7 +80,6 @@
     -fx-font-weight: bold;
 }
 
-/* ===== PIE (BOTONES) ===== */
 .form-footer {
     -fx-padding: 12 20 18 20;
     -fx-background-color: transparent;
@@ -121,7 +111,6 @@
     -fx-background-color: #dfe5f2;
 }
 
-/* Botón peligro (por si luego añades "Eliminar") */
 .btn-danger {
     -fx-background-color: #e74c3c;
     -fx-text-fill: white;
@@ -135,13 +124,11 @@
     -fx-background-color: #cf3f32;
 }
 
-/* Ajuste de GridPane: da aire entre columnas */
 .grid-form {
     -fx-hgap: 18;
     -fx-vgap: 12;
 }
 
-/* Alineación de labels a la derecha si quieres look más “formulario” */
 .grid-form .label {
     -fx-alignment: CENTER_LEFT;
 }

@@ -1,9 +1,8 @@
-/* ===== CONTENEDOR ===== */
+
 .root {
     -fx-background-color: #f5f7fb;
 }
 
-/* ===== TABLA ===== */
 .table-view {
     -fx-background-color: white;
     -fx-border-color: #dfe5f2;
@@ -11,7 +10,6 @@
     -fx-background-radius: 6;
 }
 
-/* ===== BARRA INFERIOR ===== */
 .bottom-bar {
     -fx-padding: 12 16;
     -fx-background-color: white;

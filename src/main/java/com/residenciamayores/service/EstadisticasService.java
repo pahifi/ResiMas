@@ -17,7 +17,6 @@ public class EstadisticasService {
     private final FacturaRepository facturaRepo = new FacturaRepository();
 
 
-    /* ===== KPIs ===== */
 
     public long totalResidentesActivos() {
         return residenteRepo.findAll().stream()
@@ -44,7 +43,6 @@ public class EstadisticasService {
                 .count();
     }
 
-    /* ===== OCUPACIÓN ===== */
 
     public Map<String, Long> ocupacionHabitaciones() {
         long ocupadas = residenteRepo.findAll().stream()
@@ -74,7 +72,6 @@ public class EstadisticasService {
                 ));
     }
 
-    /* ===== SANITARIA ===== */
 
     public Map<String, Long> prescripcionesPorEstado() {
         long activas = residenteRepo.findAllWithPrescripciones().stream()
@@ -94,7 +91,6 @@ public class EstadisticasService {
         return map;
     }
 
-    /* ===== ACTIVIDADES ===== */
 
     public Map<String, Long> participacionPorActividad() {
         Map<String, Long> map = new LinkedHashMap<>();
@@ -108,7 +104,6 @@ public class EstadisticasService {
         return map;
     }
 
-    /* ===== FACTURACION ===== */
 
     public Map<YearMonth, BigDecimal> facturacionPorMes() {
 

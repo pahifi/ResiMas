@@ -1,9 +1,8 @@
-/* ================= RAÍZ ================= */
+
 .form-root {
     -fx-background-color: #f5f7fb;
 }
 
-/* ================= CABECERA ================= */
 .form-header {
     -fx-background-color: #4c5caf;
     -fx-padding: 18 20;
@@ -15,7 +14,6 @@
     -fx-font-weight: bold;
 }
 
-/* ================= CONTENIDO ================= */
 .form-content {
     -fx-padding: 18 20;
 }
@@ -34,13 +32,11 @@
     -fx-vgap: 12;
 }
 
-/* ================= LABELS ================= */
 .form-label {
     -fx-text-fill: #2d2d2d;
     -fx-font-weight: bold;
 }
 
-/* ================= INPUTS ================= */
 .text-field,
 .text-area,
 .combo-box {
@@ -62,7 +58,6 @@
     -fx-border-width: 1.2;
 }
 
-/* ================= PIE ================= */
 .form-footer {
     -fx-padding: 12 20 18 20;
 }

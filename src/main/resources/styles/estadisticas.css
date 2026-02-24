@@ -1,23 +1,15 @@
-/* =========================
-   CONTENEDOR GENERAL
-   ========================= */
+
 
 .stats-root {
     -fx-background-color: #f5f7fb;
     -fx-padding: 0 0 20 0;
 }
 
-/* =========================
-   KPI BAR
-   ========================= */
 
 .kpi-bar {
     -fx-padding: 24 32 16 32;
 }
 
-/* =========================
-   KPI CARDS
-   ========================= */
 
 .kpi-card {
     -fx-background-color: white;
@@ -53,9 +45,6 @@
     -fx-text-fill: #1f2937;
 }
 
-/* =========================
-   TABS
-   ========================= */
 
 .stats-tabs {
     -fx-padding: 0 20 20 20;
@@ -79,18 +68,12 @@
     -fx-font-weight: bold;
 }
 
-/* =========================
-   CONTENIDO DE CADA TAB
-   ========================= */
 
 .tab-content {
     -fx-padding: 20;
     -fx-spacing: 20;
 }
 
-/* =========================
-   GRÁFICOS
-   ========================= */
 
 .chart {
     -fx-background-color: white;
@@ -102,9 +85,6 @@
     10, 0.15, 0, 2);
 }
 
-/* =========================
-   LEYENDAS DE GRÁFICOS
-   ========================= */
 
 .chart-legend {
     -fx-background-color: transparent;
@@ -127,9 +107,6 @@
     -fx-translate-y: -1;
 }
 
-/* =========================
-   COLORES CORPORATIVOS
-   ========================= */
 
 .default-color0.chart-bar,
 .default-color0.chart-pie,

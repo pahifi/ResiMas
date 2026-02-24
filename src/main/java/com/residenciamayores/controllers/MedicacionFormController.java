@@ -22,7 +22,7 @@ public class MedicacionFormController {
 
     private final MedicacionService service = new MedicacionService();
 
-    private Medicacion medicacion; // null = nuevo | no null = edición
+    private Medicacion medicacion;
 
     @FXML
     public void initialize() {
@@ -32,7 +32,6 @@ public class MedicacionFormController {
         cmbVia.getItems().setAll(ViaAdministracion.values());
     }
 
-    /* ===================== MODOS ===================== */
 
     public void setModoNuevo() {
         medicacion = null;
@@ -61,7 +60,6 @@ public class MedicacionFormController {
         }
     }
 
-    /* ===================== ACCIONES ===================== */
 
     @FXML
     private void onGuardar() {
@@ -109,8 +107,6 @@ public class MedicacionFormController {
     private void onCancelar() {
         cerrar();
     }
-
-    /* ===================== UTIL ===================== */
 
     private void cerrar() {
         Stage stage = (Stage) txtNombre.getScene().getWindow();

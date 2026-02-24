@@ -17,7 +17,6 @@ public class PrescripcionMedica {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Residente al que pertenece esta prescripción
     @ManyToOne
     @JoinColumn(name = "residente_id", nullable = false)
     private Residente residente;
@@ -38,8 +37,7 @@ public class PrescripcionMedica {
     @OneToMany(mappedBy = "prescripcion", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MedicacionPrescrita> medicaciones = new ArrayList<>();
 
-    
-    //CONSTRUCTORES
+
     
     public PrescripcionMedica() {
     }
@@ -49,7 +47,6 @@ public class PrescripcionMedica {
         this.fecha = fecha;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

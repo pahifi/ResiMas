@@ -32,8 +32,7 @@ public class CatalogoGasto {
 
     private boolean activo = true;
 
-    
-    //CONSTRUCTORES
+
     
     public CatalogoGasto() {
     }
@@ -46,7 +45,6 @@ public class CatalogoGasto {
         this.activo = true;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

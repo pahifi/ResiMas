@@ -22,7 +22,6 @@ public class HabitacionRepository {
     public Habitacion findByIdWithResidentes(Long id) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            // JOIN FETCH para residentes actuales (mappedBy "habitacionActual")
             return em.createQuery(
                             "SELECT h FROM Habitacion h " +
                                     "LEFT JOIN FETCH h.residentesActuales r " +

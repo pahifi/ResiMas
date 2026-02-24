@@ -201,7 +201,7 @@ public class PrescripcionFormController {
 
 
     private void guardar() {
-        // Validaciones definitivas (mínimas pero reales)
+
         if (dpFecha.getValue() == null) {
             mostrarAviso("La fecha es obligatoria.");
             return;

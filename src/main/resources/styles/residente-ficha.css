@@ -1,4 +1,4 @@
-/* ===== CABECERA ===== */
+
 .ficha-header {
     -fx-background-color: #4c5caf;
     -fx-padding: 20;
@@ -26,7 +26,6 @@
     -fx-font-weight: bold;
 }
 
-/* ===== SECCIONES ===== */
 .ficha-section {
     -fx-padding: 20;
 }
@@ -37,7 +36,6 @@
     -fx-text-fill: #4c5caf;
 }
 
-/* ===== GRID ===== */
 .field-label {
     -fx-font-weight: bold;
 }
@@ -46,14 +44,12 @@
     -fx-text-fill: #333;
 }
 
-/* ===== OBSERVACIONES ===== */
 .observaciones-box {
     -fx-background-color: #F4F6F8;
     -fx-padding: 12;
     -fx-background-radius: 6;
 }
 
-/* ===== TABLAS ===== */
 .tabla-ficha {
     -fx-padding: 10;
 }

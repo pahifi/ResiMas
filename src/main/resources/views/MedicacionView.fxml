@@ -8,7 +8,6 @@
             stylesheets="@../styles/medicaciones.css"
             fx:controller="com.residenciamayores.controllers.MedicacionesController">
 
-    <!-- ================= TABLA ================= -->
     <center>
         <TableView fx:id="tablaMedicaciones">
 
@@ -22,7 +21,6 @@
         </TableView>
     </center>
 
-    <!-- ================= BARRA INFERIOR ================= -->
     <bottom>
         <HBox spacing="15"
               alignment="CENTER_LEFT"

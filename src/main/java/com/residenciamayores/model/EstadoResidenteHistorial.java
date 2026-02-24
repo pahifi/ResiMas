@@ -54,7 +54,6 @@ public class EstadoResidenteHistorial {
         this.fechaCambio = LocalDateTime.now();
     }
 
-    // GETTERS
     public Long getId() {
         return id;
     }

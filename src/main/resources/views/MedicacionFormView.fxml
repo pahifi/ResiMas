@@ -9,7 +9,6 @@
             stylesheets="@../styles/medicacion-form.css"
             styleClass="form-root">
 
-    <!-- ===== CABECERA ===== -->
     <top>
         <VBox spacing="6" styleClass="form-header">
             <Label fx:id="lblTitulo"
@@ -18,7 +17,6 @@
         </VBox>
     </top>
 
-    <!-- ===== CONTENIDO ===== -->
     <center>
         <ScrollPane fitToWidth="true">
             <VBox spacing="16" styleClass="form-content">
@@ -32,14 +30,12 @@
                             <ColumnConstraints hgrow="ALWAYS"/>
                         </columnConstraints>
 
-                        <!-- Nombre -->
                         <Label text="Nombre"
                                styleClass="form-label"
                                GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtNombre"
                                    GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-                        <!-- Descripción -->
                         <Label text="Descripción"
                                styleClass="form-label"
                                GridPane.rowIndex="1" GridPane.columnIndex="0"/>
@@ -47,21 +43,18 @@
                                   prefRowCount="3"
                                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-                        <!-- Vía -->
                         <Label text="Vía de administración"
                                styleClass="form-label"
                                GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                         <ComboBox fx:id="cmbVia"
                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-                        <!-- Precio -->
                         <Label text="Precio unidad (€)"
                                styleClass="form-label"
                                GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtPrecio"
                                    GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-                        <!-- Receta -->
                         <Label text="Requiere receta"
                                styleClass="form-label"
                                GridPane.rowIndex="4" GridPane.columnIndex="0"/>
@@ -75,7 +68,6 @@
         </ScrollPane>
     </center>
 
-    <!-- ===== PIE ===== -->
     <bottom>
         <HBox spacing="12"
               alignment="CENTER_RIGHT"

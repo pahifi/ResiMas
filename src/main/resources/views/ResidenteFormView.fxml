@@ -9,7 +9,6 @@
             stylesheets="@../styles/residente-form.css"
             styleClass="form-root">
 
-    <!-- ================= CABECERA ================= -->
     <top>
         <VBox spacing="6" styleClass="form-header">
             <Label fx:id="lblTitulo"
@@ -18,7 +17,6 @@
         </VBox>
     </top>
 
-    <!-- ================= CONTENIDO ================= -->
     <center>
         <ScrollPane fitToWidth="true">
             <VBox spacing="16" styleClass="form-content">
@@ -28,79 +26,66 @@
                     <GridPane fx:id="grid"
                               styleClass="grid-form">
 
-                        <!-- COLUMNAS -->
                         <columnConstraints>
                             <ColumnConstraints minWidth="150" halignment="RIGHT"/>
                             <ColumnConstraints hgrow="ALWAYS"/>
                         </columnConstraints>
 
-                        <!-- FILA 0 -->
                         <Label text="Nombre" styleClass="form-label"
                                GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtNombre"
                                    GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 1 -->
                         <Label text="Apellidos" styleClass="form-label"
                                GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtApellidos"
                                    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 2 -->
                         <Label text="DNI" styleClass="form-label"
                                GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtDni"
                                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 3 -->
                         <Label text="Teléfono" styleClass="form-label"
                                GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtTelefono"
                                    GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 4 -->
                         <Label text="Dirección" styleClass="form-label"
                                GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtDireccion"
                                    GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 5 -->
                         <Label text="Persona contacto" styleClass="form-label"
                                GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtPersonaContacto"
                                    GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 6 -->
                         <Label text="Tel. contacto" styleClass="form-label"
                                GridPane.rowIndex="6" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtTelefonoContacto"
                                    GridPane.rowIndex="6" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 7 -->
                         <Label text="Fecha nacimiento" styleClass="form-label"
                                GridPane.rowIndex="7" GridPane.columnIndex="0"/>
                         <DatePicker fx:id="dpNacimiento"
                                     GridPane.rowIndex="7" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 8 -->
                         <Label text="Fecha ingreso" styleClass="form-label"
                                GridPane.rowIndex="8" GridPane.columnIndex="0"/>
                         <DatePicker fx:id="dpIngreso"
                                     GridPane.rowIndex="8" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 9 -->
                         <Label text="Estado" styleClass="form-label"
                                GridPane.rowIndex="9" GridPane.columnIndex="0"/>
                         <ComboBox fx:id="cmbEstado"
                                   GridPane.rowIndex="9" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 10 -->
                         <Label text="Dependencia" styleClass="form-label"
                                GridPane.rowIndex="10" GridPane.columnIndex="0"/>
                         <TextField fx:id="txtDependencia"
                                    GridPane.rowIndex="10" GridPane.columnIndex="1"/>
 
-                        <!-- FILA 11 -->
                         <Label text="Observaciones" styleClass="form-label"
                                GridPane.rowIndex="11" GridPane.columnIndex="0"/>
                         <TextArea fx:id="txtObservaciones"
@@ -115,7 +100,6 @@
         </ScrollPane>
     </center>
 
-    <!-- ================= PIE ================= -->
     <bottom>
         <HBox spacing="12"
               alignment="CENTER_RIGHT"

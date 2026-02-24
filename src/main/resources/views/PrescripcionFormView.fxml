@@ -9,7 +9,6 @@
             stylesheets="@../styles/prescripcion-form.css"
             styleClass="form-root">
 
-    <!-- CABECERA -->
     <top>
         <VBox spacing="6"
               styleClass="form-header">
@@ -19,13 +18,11 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <ScrollPane fitToWidth="true">
             <VBox spacing="16"
                   styleClass="form-content">
 
-                <!-- DATOS PRESCRIPCIÓN -->
                 <VBox styleClass="form-card">
                     <GridPane styleClass="grid-form">
 
@@ -65,7 +62,6 @@
                     </GridPane>
                 </VBox>
 
-                <!-- MEDICACIONES -->
                 <VBox styleClass="form-card">
                     <HBox spacing="10">
                         <Label text="Medicaciones prescritas"
@@ -97,7 +93,6 @@
         </ScrollPane>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox spacing="12"
               alignment="CENTER_RIGHT"

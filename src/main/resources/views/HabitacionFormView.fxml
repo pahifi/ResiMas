@@ -9,7 +9,6 @@
             stylesheets="@../styles/habitacion-form.css"
             styleClass="form-root">
 
-    <!-- ================= CABECERA ================= -->
     <top>
         <VBox spacing="6" styleClass="form-header">
             <Label fx:id="lblTitulo"
@@ -18,7 +17,6 @@
         </VBox>
     </top>
 
-    <!-- ================= CONTENIDO ================= -->
     <center>
         <VBox spacing="16" styleClass="form-content">
 
@@ -31,37 +29,31 @@
                         <ColumnConstraints hgrow="ALWAYS"/>
                     </columnConstraints>
 
-                    <!-- FILA 0 -->
                     <Label text="Número" styleClass="form-label"
                            GridPane.rowIndex="0" GridPane.columnIndex="0"/>
                     <TextField fx:id="txtNumero"
                                GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-                    <!-- FILA 1 -->
                     <Label text="Planta" styleClass="form-label"
                            GridPane.rowIndex="1" GridPane.columnIndex="0"/>
                     <TextField fx:id="txtPlanta"
                                GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-                    <!-- FILA 2 -->
                     <Label text="Capacidad" styleClass="form-label"
                            GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                     <TextField fx:id="txtCapacidad"
                                GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-                    <!-- FILA 3 -->
                     <Label text="Tipo" styleClass="form-label"
                            GridPane.rowIndex="3" GridPane.columnIndex="0"/>
                     <ComboBox fx:id="cmbTipo"
                               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-                    <!-- FILA 4 -->
                     <Label text="Estado" styleClass="form-label"
                            GridPane.rowIndex="4" GridPane.columnIndex="0"/>
                     <ComboBox fx:id="cmbEstado"
                               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-                    <!-- FILA 5 -->
                     <Label text="Observaciones" styleClass="form-label"
                            GridPane.rowIndex="5" GridPane.columnIndex="0"/>
                     <TextArea fx:id="txtObservaciones"
@@ -75,7 +67,6 @@
         </VBox>
     </center>
 
-    <!-- ================= PIE ================= -->
     <bottom>
         <HBox spacing="12"
               alignment="CENTER_RIGHT"

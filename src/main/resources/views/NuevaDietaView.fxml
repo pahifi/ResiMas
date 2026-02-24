@@ -9,7 +9,6 @@
             stylesheets="@../styles/form-base.css"
             styleClass="form-root">
 
-    <!-- CABECERA -->
     <top>
         <VBox styleClass="form-header">
             <Label text="Nueva dieta"
@@ -17,7 +16,6 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <VBox spacing="16" styleClass="form-content">
 
@@ -53,7 +51,6 @@
         </VBox>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox spacing="10"
               alignment="CENTER_RIGHT"

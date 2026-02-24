@@ -49,7 +49,6 @@ public class MedicacionPrescrita {
         this.medicacion = medicacion;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

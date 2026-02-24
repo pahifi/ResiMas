@@ -157,7 +157,6 @@ public class HistorialResidenteController {
         PrescripcionMedica sel = tablaPrescripciones.getSelectionModel().getSelectedItem();
         if (sel == null) return;
 
-        // Cargar completo (por si no venían medicaciones en la lista)
         PrescripcionMedica completa = prescripcionService.obtenerPorIdConMedicaciones(sel.getId());
         completa.setActiva(!completa.isActiva());
         prescripcionService.guardar(completa);

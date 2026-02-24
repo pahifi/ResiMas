@@ -46,7 +46,6 @@ public class DietaHistorial {
         this.activa = true;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

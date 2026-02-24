@@ -19,7 +19,6 @@ public class UsuarioFormService {
 
     public void guardar(Usuario usuario) {
 
-        // Validación de username único
         Usuario existente = repo.findByUsername(usuario.getUsername());
 
         if (existente != null && !existente.getId().equals(usuario.getId())) {

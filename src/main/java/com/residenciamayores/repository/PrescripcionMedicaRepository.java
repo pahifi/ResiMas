@@ -11,7 +11,6 @@ public class PrescripcionMedicaRepository {
     public List<Object[]> resumenPorResidentes(List<Long> residenteIds) {
         EntityManager em = JPAUtil.getEntityManager();
         try {
-            // Hibernate soporta CASE WHEN en JPQL
             return em.createQuery(
                             "SELECT p.residente.id, COUNT(p), " +
                                     "SUM(CASE WHEN p.activa = true THEN 1 ELSE 0 END), " +

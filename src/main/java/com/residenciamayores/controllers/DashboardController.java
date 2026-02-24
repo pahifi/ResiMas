@@ -166,26 +166,23 @@ public class DashboardController {
 
                 if (puedeCrearOEditar) {
 
-                    // + Nuevo residente
                     btnAction.setText("+ Nuevo residente");
                     btnAction.setVisible(true);
                     btnAction.setManaged(true);
                     btnAction.setOnAction(e -> crearNuevoResidente());
 
-                    // Editar residente
                     btnEdit.setText("Editar residente");
                     btnEdit.setVisible(true);
                     btnEdit.setManaged(true);
                     btnEdit.setDisable(true); // por defecto
 
-                    // el controller de residentes notificará cuando hay selección
                     if (residentesController != null) {
                         residentesController.setOnSeleccionChange(haySeleccion -> btnEdit.setDisable(!haySeleccion));
                     }
 
                     btnEdit.setOnAction(e -> {
                         if (residentesController != null) {
-                            residentesController.editarSeleccionado(); // abre el formulario en modo edición
+                            residentesController.editarSeleccionado();
                         }
                     });
                 }
@@ -195,14 +192,12 @@ public class DashboardController {
 
                 boolean esAdmin = (rolActual == RolUsuario.ADMINISTRACION);
 
-                // Botón acción: crear habitación (solo admin)
                 btnAction.setText("+ Nueva habitación");
                 btnAction.setVisible(esAdmin);
                 btnAction.setManaged(esAdmin);
                 btnAction.setDisable(false);
                 btnAction.setOnAction(e -> crearNuevaHabitacion());
 
-                // Botón editar: editar habitación (solo admin)
                 btnEdit.setText("Editar habitación");
                 btnEdit.setVisible(esAdmin);
                 btnEdit.setManaged(esAdmin);
@@ -226,13 +221,11 @@ public class DashboardController {
                         rolActual == RolUsuario.ADMINISTRACION ||
                                 rolActual == RolUsuario.DIRECCION;
 
-                // Botón acción: crear usuario
                 btnAction.setText("+ Nuevo usuario");
                 btnAction.setVisible(puedeGestionar);
                 btnAction.setManaged(puedeGestionar);
                 btnAction.setDisable(false);
 
-                // Botón editar: editar usuario
                 btnEdit.setText("Editar usuario");
                 btnEdit.setVisible(puedeGestionar);
                 btnEdit.setManaged(puedeGestionar);
@@ -240,17 +233,14 @@ public class DashboardController {
 
                 if (usuariosController != null) {
 
-                    // Habilitar / deshabilitar editar según selección
                     usuariosController.setOnSeleccionChange(
                             haySeleccion -> btnEdit.setDisable(!haySeleccion)
                     );
 
-                    // Acción crear
                     btnAction.setOnAction(e ->
                             usuariosController.crearNuevo()
                     );
 
-                    // Acción editar
                     btnEdit.setOnAction(e ->
                             usuariosController.editarSeleccionado()
                     );
@@ -260,7 +250,7 @@ public class DashboardController {
 
 
             default -> {
-                // nada
+
             }
         }
     }
@@ -331,10 +321,6 @@ public class DashboardController {
             stage.initOwner(contentArea.getScene().getWindow());
             stage.showAndWait();
 
-            // refrescar vista de habitaciones si está abierta
-            if (contentArea.getChildren().get(0) instanceof javafx.scene.Parent) {
-                // El controller de habitaciones ya se refresca desde su propio flujo
-            }
             if (habitacionesController != null) {
                 habitacionesController.refrescar();
             }

@@ -39,8 +39,7 @@ public class LineaFactura {
     @Column(precision = 12, scale = 2, nullable = false)
     private BigDecimal importeTotal;
 
-    
-    //  CONSTRUCTORES
+
     
     public LineaFactura() {
     }
@@ -54,7 +53,6 @@ public class LineaFactura {
         this.importeTotal = precioUnitario.multiply(cantidad);
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

@@ -36,7 +36,6 @@ public class ResidenteFormController {
         cmbEstado.setValue(EstadoResidente.ACTIVO);
     }
 
-    // ===== MODO EDICIÓN =====
     public void setModoEdicion(Long residenteId) {
 
         residente = service.obtenerPorId(residenteId);

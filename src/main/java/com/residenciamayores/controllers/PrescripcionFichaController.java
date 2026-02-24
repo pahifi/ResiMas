@@ -108,7 +108,6 @@ public class PrescripcionFichaController {
             stage.initOwner(btnEditar.getScene().getWindow());
             stage.showAndWait();
 
-            // Recargar tras editar
             cargarPrescripcion(prescripcion.getId());
 
         } catch (IOException ex) {

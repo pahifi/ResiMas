@@ -31,8 +31,7 @@ public class Apoyo {
     @OneToMany(mappedBy = "apoyo")
     private List<ApoyoResidente> residentes = new ArrayList<>();
 
-    
-    //CONSTRUCTORES
+
     
     public Apoyo() {
     }
@@ -42,7 +41,6 @@ public class Apoyo {
         this.tipo = tipo;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

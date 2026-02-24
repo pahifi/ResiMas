@@ -41,13 +41,10 @@ public class Habitacion {
 
     @OneToMany(mappedBy = "habitacionActual")
     private List<Residente> residentesActuales;
-    
-    //CONSTRUCTORES
 
     public Habitacion() {
     }
 
-    // GETTERS y SETTERS...
     public Long getId() {
         return id;
     }

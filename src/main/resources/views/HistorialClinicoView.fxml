@@ -9,7 +9,6 @@
             stylesheets="@../styles/historial-clinico.css"
             styleClass="form-root">
 
-    <!-- FILTROS -->
     <top>
         <HBox spacing="10"
               alignment="CENTER_LEFT"
@@ -28,7 +27,6 @@
         </HBox>
     </top>
 
-    <!-- TABLA -->
     <center>
         <TableView fx:id="tablaResidentes">
             <columns>
@@ -41,7 +39,6 @@
         </TableView>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox spacing="12"
               alignment="CENTER_LEFT"

@@ -20,7 +20,6 @@ public class Factura {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Residente al que pertenece la factura.jrxml
     @ManyToOne
     @JoinColumn(name = "residente_id", nullable = false)
     private Residente residente;
@@ -41,8 +40,7 @@ public class Factura {
     @OneToMany(mappedBy = "factura", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<LineaFactura> lineas = new ArrayList<>();
 
-    
-    //  CONSTRUCTORES
+
         
     public Factura() {
     }
@@ -53,7 +51,6 @@ public class Factura {
         this.estado = EstadoFactura.BORRADOR;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;

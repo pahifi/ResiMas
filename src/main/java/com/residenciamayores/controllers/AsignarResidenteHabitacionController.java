@@ -23,7 +23,6 @@ public class AsignarResidenteHabitacionController {
 
     private Long habitacionId;
 
-    // ====== inicialización desde fuera ======
 
     public void setHabitacion(Long habitacionId) {
         this.habitacionId = habitacionId;
@@ -42,12 +41,10 @@ public class AsignarResidenteHabitacionController {
     @FXML
     private void initialize() {
 
-        // botón asignar solo activo si hay residente
         cmbResidente.valueProperty().addListener((obs, old, nuevo) ->
                 btnAsignar.setDisable(nuevo == null)
         );
 
-        // render combo con nombre completo
         cmbResidente.setCellFactory(list -> new ListCell<>() {
             @Override
             protected void updateItem(Residente r, boolean empty) {
@@ -77,8 +74,6 @@ public class AsignarResidenteHabitacionController {
         List<Residente> disponibles = habitacionService.obtenerResidentesSinHabitacion();
         cmbResidente.setItems(FXCollections.observableArrayList(disponibles));
     }
-
-    // ====== acciones ======
 
     @FXML
     private void onAsignar() {

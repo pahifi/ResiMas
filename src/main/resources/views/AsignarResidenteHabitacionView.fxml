@@ -8,7 +8,6 @@
             stylesheets="@../styles/asignar-habitacion.css"
             fx:controller="com.residenciamayores.controllers.AsignarResidenteHabitacionController">
 
-    <!-- CABECERA -->
     <top>
         <VBox spacing="6" styleClass="ficha-header">
             <Label text="Asignar residente a habitación"
@@ -19,7 +18,6 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <VBox spacing="20" styleClass="ficha-section">
 
@@ -63,7 +61,6 @@
         </VBox>
     </center>
 
-    <!-- ACCIONES -->
     <bottom>
         <HBox spacing="12"
               alignment="CENTER_RIGHT"

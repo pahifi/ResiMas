@@ -12,7 +12,6 @@
 
     <children>
 
-        <!-- PANEL CENTRAL -->
         <VBox alignment="CENTER"
               layoutX="150" layoutY="75"
               prefHeight="250" prefWidth="300"

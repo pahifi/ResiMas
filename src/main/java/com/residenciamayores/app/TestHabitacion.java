@@ -14,7 +14,6 @@ public class TestHabitacion {
         try {
             em.getTransaction().begin();
 
-            // 1. Crear una habitación nueva
             Habitacion h = new Habitacion();
             h.setNumero(101);
             h.setPlanta(1);
@@ -25,14 +24,12 @@ public class TestHabitacion {
 
             em.persist(h);
 
-            // 2. Recuperar un residente existente
             Residente r = em.find(Residente.class, 1L);
 
             if (r == null) {
                 throw new RuntimeException("No existe un residente con ID = 1. Crea uno primero.");
             }
 
-            // 3. Crear un movimiento de entrada
             MovimientoHabitacion mov = new MovimientoHabitacion();
             mov.setResidente(r);
             mov.setHabitacion(h);
@@ -41,7 +38,6 @@ public class TestHabitacion {
 
             em.persist(mov);
 
-            // 4. Añadir movimiento a la lista de la habitación
             h.getMovimientos().add(mov);
 
             em.getTransaction().commit();

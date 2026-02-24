@@ -13,7 +13,6 @@ public class HabitacionFormService {
 
     public void guardar(Habitacion h) {
 
-        // Validación de negocio mínima
         if (repo.existeNumeroEnPlanta(h.getNumero(), h.getPlanta(), h.getId())) {
             throw new IllegalStateException(
                     "Ya existe una habitación con ese número en la misma planta."

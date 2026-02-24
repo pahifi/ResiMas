@@ -12,7 +12,6 @@
               topMargin="40"
               bottomMargin="40">
 
-    <!-- ================= PARÁMETROS ================= -->
     <parameter name="residenteNombre" class="java.lang.String"/>
     <parameter name="residenteDni" class="java.lang.String"/>
     <parameter name="fechaEmision" class="java.lang.String"/>
@@ -20,17 +19,14 @@
     <parameter name="numeroFactura" class="java.lang.String"/>
     <parameter name="total" class="java.lang.String"/>
 
-    <!-- ================= CAMPOS ================= -->
     <field name="concepto" class="java.lang.String"/>
     <field name="cantidad" class="java.math.BigDecimal"/>
     <field name="precioUnitario" class="java.math.BigDecimal"/>
     <field name="importeTotal" class="java.math.BigDecimal"/>
 
-    <!-- ================= TÍTULO ================= -->
     <title>
         <band height="80">
 
-            <!-- Nombre residencia -->
             <staticText>
                 <reportElement x="0" y="0" width="350" height="24"/>
                 <textElement>
@@ -39,7 +35,6 @@
                 <text><![CDATA[Residencia San Gabriel]]></text>
             </staticText>
 
-            <!-- Datos fiscales -->
             <staticText>
                 <reportElement x="0" y="26" width="350" height="40"/>
                 <text><![CDATA[
@@ -49,7 +44,6 @@ Tel: 980 000 000
 ]]></text>
             </staticText>
 
-            <!-- FACTURA -->
             <staticText>
                 <reportElement x="380" y="0" width="135" height="24"/>
                 <textElement textAlignment="Right">
@@ -73,7 +67,6 @@ Tel: 980 000 000
         </band>
     </title>
 
-    <!-- ================= DATOS RESIDENTE ================= -->
     <pageHeader>
         <band height="70">
 
@@ -100,7 +93,6 @@ Tel: 980 000 000
         </band>
     </pageHeader>
 
-    <!-- ================= CABECERA TABLA ================= -->
     <columnHeader>
         <band height="22">
 
@@ -139,7 +131,6 @@ Tel: 980 000 000
         </band>
     </columnHeader>
 
-    <!-- ================= DETALLE ================= -->
     <detail>
         <band height="20">
 
@@ -169,7 +160,6 @@ Tel: 980 000 000
         </band>
     </detail>
 
-    <!-- ================= RESUMEN ================= -->
     <summary>
         <band height="60">
 

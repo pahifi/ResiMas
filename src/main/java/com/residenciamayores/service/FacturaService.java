@@ -20,7 +20,6 @@ public class FacturaService {
     private final CatalogoGastoRepository catalogoRepo = new CatalogoGastoRepository();
     private final ResidenteRepository residenteRepo = new ResidenteRepository();
 
-    // ================= CONSULTAS =================
 
     public List<Factura> obtenerFacturasPorResidente(Long residenteId) {
         return facturaRepo.findByResidente(residenteId);
@@ -30,7 +29,6 @@ public class FacturaService {
         return facturaRepo.findByIdWithLineas(facturaId);
     }
 
-    // ================= CREACIÓN =================
 
     public Factura crearFacturaBorrador(Long residenteId, LocalDate inicio, LocalDate fin) {
 
@@ -54,7 +52,6 @@ public class FacturaService {
         return facturaRepo.save(f);
     }
 
-    // ================= LÍNEAS =================
 
     public void añadirLinea(
             Long facturaId,
@@ -109,7 +106,6 @@ public class FacturaService {
         recalcularTotalFactura(facturaId);
     }
 
-    // ================= ESTADO =================
 
     public void emitirFactura(Long facturaId) {
 
@@ -139,7 +135,6 @@ public class FacturaService {
     }
 
 
-    // ================= CÁLCULOS =================
 
     private void recalcularTotalFactura(Long facturaId) {
 

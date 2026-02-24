@@ -8,7 +8,6 @@
             fx:controller="com.residenciamayores.controllers.UsuariosController"
             stylesheets="@../styles/usuarios.css">
 
-    <!-- FILTROS -->
     <top>
         <HBox styleClass="filters-bar">
             <TextField fx:id="txtBuscar"
@@ -24,7 +23,6 @@
         </HBox>
     </top>
 
-    <!-- TABLA -->
     <center>
         <TableView fx:id="tablaUsuarios">
             <columns>
@@ -34,7 +32,6 @@
         </TableView>
     </center>
 
-    <!-- BARRA INFERIOR -->
     <bottom>
         <HBox styleClass="bottom-bar">
             <Label fx:id="lblSeleccion"

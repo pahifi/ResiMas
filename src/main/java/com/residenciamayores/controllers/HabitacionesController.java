@@ -20,14 +20,12 @@ import java.util.stream.Collectors;
 
 public class HabitacionesController {
 
-    // ===== FILTROS =====
     @FXML private TextField txtNumero;
     @FXML private TextField txtPlanta;
     @FXML private ComboBox<TipoHabitacion> cmbTipo;
     @FXML private ComboBox<EstadoHabitacion> cmbEstado;
     @FXML private Button btnLimpiar;
 
-    // ===== TABLA =====
     @FXML private TableView<Habitacion> tablaHabitaciones;
     @FXML private TableColumn<Habitacion, Integer> colNumero;
     @FXML private TableColumn<Habitacion, Integer> colPlanta;
@@ -37,7 +35,6 @@ public class HabitacionesController {
     @FXML private TableColumn<Habitacion, EstadoHabitacion> colEstado;
     @FXML private TableColumn<Habitacion, String> colResidentes;
 
-    // ===== BARRA INFERIOR =====
     @FXML private Label lblSeleccion;
     @FXML private Button btnVerDetalle;
     @FXML private Button btnAsignar;
@@ -62,7 +59,7 @@ public class HabitacionesController {
     }
 
     private void configurarCombos() {
-        // Tipos
+
         cmbTipo.setItems(FXCollections.observableArrayList(TipoHabitacion.values()));
         cmbEstado.setItems(FXCollections.observableArrayList(EstadoHabitacion.values()));
     }
@@ -225,7 +222,6 @@ public class HabitacionesController {
     }
 
 
-    // ====== integración con Dashboard toolbar ======
 
     public void setOnSeleccionChange(Consumer<Boolean> listener) {
         this.onSeleccionChange = listener;

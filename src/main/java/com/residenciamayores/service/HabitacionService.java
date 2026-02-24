@@ -94,21 +94,17 @@ public class HabitacionService {
             throw new IllegalStateException("La habitación ya está completa");
         }
 
-        // Movimiento entrada
         MovimientoHabitacion mov = new MovimientoHabitacion();
         mov.setResidente(residente);
         mov.setHabitacion(habitacion);
         mov.setFechaEntrada(Objects.requireNonNullElse(fechaEntrada, LocalDate.now()));
         mov.setMotivo(motivo);
 
-        // Persistir
         movimientoRepo.save(mov);
 
-        // Actualizar residente
         residente.setHabitacionActual(habitacion);
         residenteRepo.saveOrUpdate(residente);
 
-        // Recalcular estado habitación
         Habitacion recargada = habitacionRepo.findByIdWithResidentes(habitacionId);
         int ocup2 = (recargada.getResidentesActuales() == null) ? 0 : recargada.getResidentesActuales().size();
 
@@ -148,7 +144,6 @@ public class HabitacionService {
             throw new IllegalStateException("La habitación ya está completa");
         }
 
-        // cerrar movimiento actual
         MovimientoHabitacion activo =
                 movimientoRepo.findMovimientoActivoPorResidente(residenteId);
 
@@ -157,7 +152,6 @@ public class HabitacionService {
         }
 
 
-        // crear nuevo movimiento
         movimientoRepo.crearMovimiento(
                 residente,
                 nueva,
@@ -165,11 +159,9 @@ public class HabitacionService {
                 motivo
         );
 
-        // actualizar residente
         residente.setHabitacionActual(nueva);
         residenteRepo.saveOrUpdate(residente);
 
-        // recalcular estados
         if (anterior != null) {
             recalcularEstadosSiProcede(List.of(anterior, nueva));
         } else {
@@ -189,7 +181,7 @@ public class HabitacionService {
         }
 
         if (residente.getHabitacionActual() == null) {
-            return; // nada que hacer
+            return;
         }
 
         Habitacion anterior = residente.getHabitacionActual();

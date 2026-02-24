@@ -9,7 +9,6 @@
             stylesheets="@../styles/form-base.css"
             styleClass="form-root">
 
-    <!-- CABECERA -->
     <top>
         <VBox styleClass="form-header">
             <Label text="Cambiar habitación"
@@ -17,7 +16,6 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <VBox spacing="16" styleClass="form-content">
 
@@ -28,7 +26,6 @@
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
 
-                <!-- RESIDENTE -->
                 <Label text="Residente:"
                        styleClass="field-label"
                        GridPane.rowIndex="0"
@@ -39,7 +36,6 @@
                        GridPane.rowIndex="0"
                        GridPane.columnIndex="1"/>
 
-                <!-- HABITACIÓN ACTUAL -->
                 <Label text="Habitación actual:"
                        styleClass="field-label"
                        GridPane.rowIndex="1"
@@ -50,7 +46,6 @@
                        GridPane.rowIndex="1"
                        GridPane.columnIndex="1"/>
 
-                <!-- NUEVA HABITACIÓN -->
                 <Label text="Nueva habitación:"
                        styleClass="field-label"
                        GridPane.rowIndex="2"
@@ -60,7 +55,6 @@
                           GridPane.rowIndex="2"
                           GridPane.columnIndex="1"/>
 
-                <!-- MOTIVO -->
                 <Label text="Motivo:"
                        styleClass="field-label"
                        GridPane.rowIndex="3"
@@ -76,7 +70,6 @@
         </VBox>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox alignment="CENTER_RIGHT"
               spacing="10"

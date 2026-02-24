@@ -9,7 +9,6 @@
             stylesheets="@../styles/form-base.css"
             styleClass="form-root">
 
-    <!-- CABECERA -->
     <top>
         <VBox styleClass="form-header">
             <Label fx:id="lblNombre"
@@ -18,12 +17,10 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <VBox spacing="16"
               styleClass="form-content">
 
-            <!-- DATOS RESIDENTE -->
             <GridPane styleClass="grid-form">
 
                 <columnConstraints>
@@ -50,7 +47,6 @@
                        GridPane.rowIndex="2" GridPane.columnIndex="1"/>
             </GridPane>
 
-            <!-- PRESCRIPCIONES -->
             <VBox spacing="6">
                 <HBox spacing="10">
                     <Label text="Prescripciones médicas"
@@ -76,7 +72,6 @@
         </VBox>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox spacing="10"
               alignment="CENTER_RIGHT"

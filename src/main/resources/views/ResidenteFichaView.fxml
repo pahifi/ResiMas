@@ -8,7 +8,6 @@
             fx:controller="com.residenciamayores.controllers.ResidenteFichaController"
             stylesheets="@../styles/residente-ficha.css">
 
-    <!-- CABECERA -->
     <top>
         <VBox spacing="6" styleClass="ficha-header">
             <Label fx:id="lblNombre" styleClass="ficha-title"/>
@@ -20,16 +19,13 @@
         </VBox>
     </top>
 
-    <!-- CONTENIDO -->
     <center>
         <TabPane>
 
-            <!-- DATOS PERSONALES -->
             <Tab text="Datos personales">
                 <ScrollPane fitToWidth="true">
                     <VBox spacing="20" styleClass="ficha-section">
 
-                        <!-- DATOS GENERALES -->
                         <VBox spacing="10">
                             <Label text="Datos generales" styleClass="section-title"/>
                             <GridPane fx:id="gridDatosGenerales"
@@ -37,7 +33,6 @@
                                       styleClass="grid-form"/>
                         </VBox>
 
-                        <!-- CONTACTO -->
                         <VBox spacing="10">
                             <Label text="Contacto" styleClass="section-title"/>
                             <GridPane fx:id="gridContacto"
@@ -45,7 +40,6 @@
                                       styleClass="grid-form"/>
                         </VBox>
 
-                        <!-- RESIDENCIA -->
                         <VBox spacing="10">
                             <Label text="Información residencial" styleClass="section-title"/>
                             <GridPane fx:id="gridResidencia"
@@ -53,7 +47,6 @@
                                       styleClass="grid-form"/>
                         </VBox>
 
-                        <!-- OBSERVACIONES -->
                         <VBox spacing="10">
                             <Label text="Observaciones" styleClass="section-title"/>
                             <Label fx:id="lblObservaciones" wrapText="true"
@@ -65,7 +58,6 @@
             </Tab>
 
 
-            <!-- ACTIVIDADES -->
             <Tab text="Actividades">
                 <VBox spacing="10">
 
@@ -94,7 +86,6 @@
             </Tab>
 
 
-            <!-- DIETAS -->
             <Tab text="Dietas">
                 <VBox spacing="10">
 
@@ -119,7 +110,6 @@
                 </VBox>
             </Tab>
 
-            <!-- APOYOS -->
             <Tab text="Apoyos">
                 <VBox spacing="10">
 
@@ -154,7 +144,6 @@
         </TabPane>
     </center>
 
-    <!-- PIE -->
     <bottom>
         <HBox alignment="CENTER_RIGHT" spacing="10">
             <Button text="Cerrar" onAction="#onCerrar"/>

@@ -16,7 +16,6 @@ public class TestPrescripcion {
         try {
             em.getTransaction().begin();
 
-            // 1️⃣ Buscar un residente existente
             Residente residente = em.find(Residente.class, 1L);
 
             if (residente == null) {
@@ -24,7 +23,6 @@ public class TestPrescripcion {
                 return;
             }
 
-            // 2️⃣ Crear dos medicaciones del catálogo
             Medicacion paracetamol = new Medicacion("Paracetamol", ViaAdministracion.ORAL);
             paracetamol.setDescripcion("Analgesico común");
             paracetamol.setPrecioUnidad(new BigDecimal("0.15"));
@@ -38,7 +36,6 @@ public class TestPrescripcion {
             em.persist(paracetamol);
             em.persist(amoxicilina);
 
-            // 3️⃣ Crear una prescripción médica
             PrescripcionMedica prescripcion = new PrescripcionMedica(residente, LocalDate.now());
             prescripcion.setMedico("Dra. Martínez");
             prescripcion.setDiagnostico("Infección respiratoria");
@@ -46,7 +43,6 @@ public class TestPrescripcion {
 
             em.persist(prescripcion);
 
-            // 4️⃣ Crear las líneas de medicaciones prescritas
             MedicacionPrescrita p1 = new MedicacionPrescrita(prescripcion, paracetamol);
             p1.setDosis("650 mg");
             p1.setFrecuencia("Cada 8 horas");
@@ -64,11 +60,9 @@ public class TestPrescripcion {
             em.persist(p1);
             em.persist(p2);
 
-            // 5️⃣ Añadir los medicamentos a la lista de la prescripción (bidireccional)
             prescripcion.getMedicaciones().add(p1);
             prescripcion.getMedicaciones().add(p2);
 
-            // 6️⃣ Confirmar los cambios
             em.getTransaction().commit();
 
             System.out.println("✅ Prescripción creada correctamente");

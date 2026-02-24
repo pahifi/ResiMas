@@ -40,7 +40,6 @@ public class NotaResidente {
         this.contenido = contenido;
     }
 
-    // GETTERS
     public Long getId() {
         return id;
     }

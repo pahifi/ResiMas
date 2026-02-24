@@ -31,7 +31,6 @@ public class Medicacion {
 
     private boolean requiereReceta;   
 
-    //CONSTRUCTORES
     
     public Medicacion() {
     }
@@ -41,7 +40,6 @@ public class Medicacion {
         this.via = via;
     }
 
-    // GETTERS y SETTERS
 
     public Long getId() {
         return id;
